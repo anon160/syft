@@ -9,6 +9,7 @@
     "frontend"
   ],
   "scripts": {
+    "build": "npm run build --workspace=frontend",
     "backfill:start": "npm run start --workspace=backfill",
     "worker:dev": "npm run dev --workspace=worker",
     "worker:deploy": "npm run deploy --workspace=worker",
