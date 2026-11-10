@@ -15,10 +15,10 @@ app.use('*', cors({
   allowHeaders: ['Content-Type', 'Authorization']
 }));
 
-// Root Health & Metadata
-app.get('/', (c) => {
+// API Info Endpoint
+app.get('/api/info', (c) => {
   return c.json({
-    service: 'MCP Search Engine API',
+    service: 'Syft — MCP Search Engine API',
     version: '1.0.0',
     description: 'High-performance index and discovery engine for Model Context Protocol servers',
     endpoints: {
@@ -123,6 +123,14 @@ app.post('/mcp', async (c) => {
   } catch (err: any) {
     return c.json({ jsonrpc: '2.0', error: { code: -32700, message: 'Parse error' } }, 400);
   }
+});
+
+// Fallback to static assets (frontend) if ASSETS binding is present
+app.get('*', async (c) => {
+  if (c.env.ASSETS) {
+    return c.env.ASSETS.fetch(c.req.raw);
+  }
+  return c.text('Not found', 404);
 });
 
 // Export Worker standard fetch & scheduled handlers

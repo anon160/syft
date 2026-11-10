@@ -2,6 +2,7 @@ export interface Env {
   DB: D1Database;
   SYNC_SECRET?: string;
   GITHUB_TOKEN?: string;
+  ASSETS?: Fetcher;
 }
 
 export interface ServerRecord {

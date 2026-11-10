@@ -43,7 +43,7 @@ interface Stats {
   last_sync: string | null;
 }
 
-const API_BASE = import.meta.env.VITE_API_URL || 'https://syft-api.spectrust-mcp.workers.dev';
+const API_BASE = import.meta.env.VITE_API_URL || '';
 
 export default function App() {
   const [query, setQuery] = useState('');
