@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "syft-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "syft-db",
+      "database_id": "26c93665-a8af-422a-b2db-a72dc04f3199"
+    }
+  ],
+  "vars": {
+    "SYNC_SECRET": "syft-secret-change-in-production"
+  },
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  }
+}

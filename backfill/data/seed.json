@@ -1,0 +1,4541 @@
+[
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/postgres",
+    "name": "MCP Server: postgres",
+    "description": "Read-only queries, schema inspection, and data exploration for PostgreSQL databases",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-postgres",
+    "installCommand": "npx -y @modelcontextprotocol/server-postgres",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"postgres\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-postgres\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.914Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "postgres_primary_tool",
+        "description": "Read-only queries, schema inspection, and data exploration for PostgreSQL databases",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/sqlite",
+    "name": "MCP Server: sqlite",
+    "description": "Query and manipulate local SQLite databases and schemas",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/sqlite",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-sqlite",
+    "installCommand": "npx -y @modelcontextprotocol/server-sqlite",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"sqlite\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-sqlite\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "sqlite_primary_tool",
+        "description": "Query and manipulate local SQLite databases and schemas",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/filesystem",
+    "name": "MCP Server: filesystem",
+    "description": "Secure local file operations within configured directories",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-filesystem",
+    "installCommand": "npx -y @modelcontextprotocol/server-filesystem",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-filesystem\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "filesystem_primary_tool",
+        "description": "Secure local file operations within configured directories",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/github",
+    "name": "MCP Server: github",
+    "description": "GitHub API integration for repos, issues, pull requests, and code searches",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/github",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-github",
+    "installCommand": "npx -y @modelcontextprotocol/server-github",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-github\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "github_primary_tool",
+        "description": "GitHub API integration for repos, issues, pull requests, and code searches",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/git",
+    "name": "MCP Server: git",
+    "description": "Read, search, and manipulate local Git repositories and commit logs",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-git",
+    "installCommand": "npx -y @modelcontextprotocol/server-git",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"git\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-git\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "git_primary_tool",
+        "description": "Read, search, and manipulate local Git repositories and commit logs",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/gitlab",
+    "name": "MCP Server: gitlab",
+    "description": "GitLab API integration for project management, issues, and merge requests",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/gitlab",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-gitlab",
+    "installCommand": "npx -y @modelcontextprotocol/server-gitlab",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"gitlab\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-gitlab\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "gitlab_primary_tool",
+        "description": "GitLab API integration for project management, issues, and merge requests",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/slack",
+    "name": "MCP Server: slack",
+    "description": "Interact with Slack channels, messages, and threads",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/slack",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-slack",
+    "installCommand": "npx -y @modelcontextprotocol/server-slack",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"slack\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-slack\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "slack_primary_tool",
+        "description": "Interact with Slack channels, messages, and threads",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/brave-search",
+    "name": "MCP Server: brave-search",
+    "description": "Web and local search capabilities using the Brave Search API",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/brave-search",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-brave-search",
+    "installCommand": "npx -y @modelcontextprotocol/server-brave-search",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"brave-search\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-brave-search\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "brave-search_primary_tool",
+        "description": "Web and local search capabilities using the Brave Search API",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/fetch",
+    "name": "MCP Server: fetch",
+    "description": "Efficient web page fetching and HTML-to-markdown conversion for agents",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-fetch",
+    "installCommand": "npx -y @modelcontextprotocol/server-fetch",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"fetch\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-fetch\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "fetch_primary_tool",
+        "description": "Efficient web page fetching and HTML-to-markdown conversion for agents",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/puppeteer",
+    "name": "MCP Server: puppeteer",
+    "description": "Browser automation, screenshot capturing, and JavaScript execution via Puppeteer",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-puppeteer",
+    "installCommand": "npx -y @modelcontextprotocol/server-puppeteer",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"puppeteer\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-puppeteer\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "puppeteer_primary_tool",
+        "description": "Browser automation, screenshot capturing, and JavaScript execution via Puppeteer",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/sentry",
+    "name": "MCP Server: sentry",
+    "description": "Retrieve issues and error telemetry from Sentry.io",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/sentry",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-sentry",
+    "installCommand": "npx -y @modelcontextprotocol/server-sentry",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"sentry\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-sentry\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "sentry_primary_tool",
+        "description": "Retrieve issues and error telemetry from Sentry.io",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/google-maps",
+    "name": "MCP Server: google-maps",
+    "description": "Geocoding, route directions, and local place searches via Google Maps API",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/google-maps",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-google-maps",
+    "installCommand": "npx -y @modelcontextprotocol/server-google-maps",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"google-maps\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-google-maps\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "google-maps_primary_tool",
+        "description": "Geocoding, route directions, and local place searches via Google Maps API",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/memory",
+    "name": "MCP Server: memory",
+    "description": "Knowledge graph-based persistent memory for LLM context retention",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-memory",
+    "installCommand": "npx -y @modelcontextprotocol/server-memory",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"memory\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-memory\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.916Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "memory_primary_tool",
+        "description": "Knowledge graph-based persistent memory for LLM context retention",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/sequential-thinking",
+    "name": "MCP Server: sequential-thinking",
+    "description": "Dynamic step-by-step problem solving and reasoning tool for complex tasks",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequential-thinking",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-sequential-thinking",
+    "installCommand": "npx -y @modelcontextprotocol/server-sequential-thinking",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"sequential-thinking\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-sequential-thinking\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.922Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "sequential-thinking_primary_tool",
+        "description": "Dynamic step-by-step problem solving and reasoning tool for complex tasks",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/servers#src/everart",
+    "name": "MCP Server: everart",
+    "description": "AI image generation and manipulation using EverArt API",
+    "repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/everart",
+    "homepageUrl": "https://modelcontextprotocol.io",
+    "packageRegistry": "npm",
+    "packageName": "@modelcontextprotocol/server-everart",
+    "installCommand": "npx -y @modelcontextprotocol/server-everart",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"everart\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-everart\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45000,
+    "forks": 4200,
+    "openIssues": 120,
+    "lastPushedAt": "2026-11-10T13:09:54.923Z",
+    "tokenCostEstimate": 180,
+    "official": true,
+    "tools": [
+      {
+        "name": "everart_primary_tool",
+        "description": "AI image generation and manipulation using EverArt API",
+        "tokenCost": 150
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/n8n-io/n8n",
+    "name": "n8n",
+    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+    "repoUrl": "https://github.com/n8n-io/n8n",
+    "homepageUrl": "https://n8n.io",
+    "packageRegistry": "npm",
+    "packageName": "n8n",
+    "installCommand": "npx -y n8n",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"n8n\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"n8n\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 209992,
+    "forks": 61432,
+    "openIssues": 1226,
+    "lastPushedAt": "2026-11-10T13:09:07Z",
+    "tokenCostEstimate": 136,
+    "official": false,
+    "tools": [
+      {
+        "name": "Self-Hostable",
+        "description": "Deploy anywhere",
+        "tokenCost": 65
+      },
+      {
+        "name": "Extensible",
+        "description": "Add your own nodes and functionality",
+        "tokenCost": 71
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/google-gemini/gemini-cli",
+    "name": "gemini-cli",
+    "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+    "repoUrl": "https://github.com/google-gemini/gemini-cli",
+    "homepageUrl": "https://geminicli.com",
+    "packageRegistry": "npm",
+    "packageName": "gemini-cli",
+    "installCommand": "npx -y gemini-cli",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"gemini-cli\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"gemini-cli\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 108754,
+    "forks": 14928,
+    "openIssues": 727,
+    "lastPushedAt": "2026-11-10T01:10:56Z",
+    "tokenCostEstimate": 160,
+    "official": false,
+    "tools": []
+  },
+  {
+    "canonicalKey": "github.com/D4Vinci/Scrapling",
+    "name": "Scrapling",
+    "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
+    "repoUrl": "https://github.com/D4Vinci/Scrapling",
+    "homepageUrl": "https://scrapling.readthedocs.io/en/latest/",
+    "packageRegistry": "pypi",
+    "packageName": "Scrapling",
+    "installCommand": "uvx Scrapling",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"scrapling\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"Scrapling\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 100899,
+    "forks": 10537,
+    "openIssues": 22,
+    "lastPushedAt": "2026-11-09T10:36:37Z",
+    "tokenCostEstimate": 186,
+    "official": false,
+    "tools": [
+      {
+        "name": "Library",
+        "description": "Time (ms)",
+        "tokenCost": 63
+      },
+      {
+        "name": "Scrapling",
+        "description": "2.3",
+        "tokenCost": 61
+      },
+      {
+        "name": "AutoScraper",
+        "description": "12.58",
+        "tokenCost": 62
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/koala73/worldmonitor",
+    "name": "worldmonitor",
+    "description": "Real-time global intelligence dashboard. AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface",
+    "repoUrl": "https://github.com/koala73/worldmonitor",
+    "homepageUrl": "https://worldmonitor.app",
+    "packageRegistry": "npm",
+    "packageName": "worldmonitor",
+    "installCommand": "npx -y worldmonitor",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"worldmonitor\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"worldmonitor\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 90439,
+    "forks": 14023,
+    "openIssues": 324,
+    "lastPushedAt": "2026-11-10T13:02:06Z",
+    "tokenCostEstimate": 526,
+    "official": false,
+    "tools": [
+      {
+        "name": "CLI",
+        "description": "— the official [`worldmonitor`](https://www.npmjs.com/package/worldmonitor) npm package (source in [`cli/`](cli/)). Run it with no arguments in a terminal for the [terminal dashboard](https://www.worldmonitor.app/docs/cli-dashboard):",
+        "tokenCost": 127
+      },
+      {
+        "name": "SDKs",
+        "description": "— official zero-dependency client libraries mirroring the CLI: Python [`worldmonitor-sdk`](https://pypi.org/project/worldmonitor-sdk/) (source in [`sdk/python/`](sdk/python/)), Ruby [`worldmonitor`](https://rubygems.org/gems/worldmonitor) ([`sdk/ruby/`](sdk/ruby/)), Go [`github.com/koala73/worldmoni",
+        "tokenCost": 195
+      },
+      {
+        "name": "Surface",
+        "description": "Get it",
+        "tokenCost": 62
+      },
+      {
+        "name": "Stable",
+        "description": "Public deployments built from this repo, actively maintained",
+        "tokenCost": 78
+      },
+      {
+        "name": "Category",
+        "description": "Technologies",
+        "tokenCost": 64
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/ruvnet/ruflo",
+    "name": "ruflo",
+    "description": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
+    "repoUrl": "https://github.com/ruvnet/ruflo",
+    "homepageUrl": "https://cognitum.one",
+    "packageRegistry": "npm",
+    "packageName": "ruflo",
+    "installCommand": "npx -y ruflo",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"ruflo\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"ruflo\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 81400,
+    "forks": 9583,
+    "openIssues": 590,
+    "lastPushedAt": "2026-11-10T06:27:57Z",
+    "tokenCostEstimate": 980,
+    "official": false,
+    "tools": [
+      {
+        "name": "Yes",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "No",
+        "description": "Yes",
+        "tokenCost": 61
+      },
+      {
+        "name": "Plugin",
+        "description": "What it does",
+        "tokenCost": 64
+      },
+      {
+        "name": "Capability",
+        "description": "Description",
+        "tokenCost": 64
+      },
+      {
+        "name": "Coordination",
+        "description": "Manual orchestration",
+        "tokenCost": 66
+      },
+      {
+        "name": "Memory",
+        "description": "Session-only",
+        "tokenCost": 64
+      },
+      {
+        "name": "Learning",
+        "description": "Static behavior",
+        "tokenCost": 65
+      },
+      {
+        "name": "None",
+        "description": "12 auto-triggered workers",
+        "tokenCost": 68
+      },
+      {
+        "name": "Security",
+        "description": "Standard",
+        "tokenCost": 63
+      },
+      {
+        "name": "Doc",
+        "description": "When to read it",
+        "tokenCost": 65
+      },
+      {
+        "name": "Section",
+        "description": "Topics",
+        "tokenCost": 62
+      },
+      {
+        "name": "Resource",
+        "description": "Link",
+        "tokenCost": 62
+      },
+      {
+        "name": "Documentation",
+        "description": "[User Guide](docs/USERGUIDE.md)",
+        "tokenCost": 69
+      },
+      {
+        "name": "Enterprise",
+        "description": "[ruv.io](https://ruv.io)",
+        "tokenCost": 67
+      },
+      {
+        "name": "Community",
+        "description": "[Agentics Foundation Discord](https://discord.com/invite/dfxmpwkG2D)",
+        "tokenCost": 80
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/upstash/context7",
+    "name": "context7",
+    "description": "Context7 Platform -- Up-to-date docs for AI agents",
+    "repoUrl": "https://github.com/upstash/context7",
+    "homepageUrl": "https://context7.com",
+    "packageRegistry": "npm",
+    "packageName": "context7",
+    "installCommand": "npx -y context7",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"context7\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"context7\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 64452,
+    "forks": 3231,
+    "openIssues": 66,
+    "lastPushedAt": "2026-11-10T12:19:37Z",
+    "tokenCostEstimate": 160,
+    "official": false,
+    "tools": []
+  },
+  {
+    "canonicalKey": "github.com/sansan0/TrendRadar",
+    "name": "TrendRadar",
+    "description": "⭐AI-driven public opinion & trend monitor with multi-platform aggregation, RSS, and smart alerts.🎯 告别信息过载，你的 AI 舆情监控助手与热点筛选工具！聚合多平台热点 +  RSS 订阅，支持关键词精准筛选。AI 智能筛选新闻 + AI 翻译 +  AI 分析简报直推手机，也支持接入 MCP 架构，赋能 AI 自然语言对话分析、情感洞察与趋势预测等。支持 Docker ，数据本地/云端自持。集成微信/飞书/钉钉/Telegram/邮件/ntfy/bark/slack 等渠道智能推送。",
+    "repoUrl": "https://github.com/sansan0/TrendRadar",
+    "homepageUrl": "https://trendradar.sandev.cc",
+    "packageRegistry": "pypi",
+    "packageName": "TrendRadar",
+    "installCommand": "uvx TrendRadar",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"trendradar\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"TrendRadar\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 63562,
+    "forks": 24923,
+    "openIssues": 39,
+    "lastPushedAt": "2026-11-05T00:47:51Z",
+    "tokenCostEstimate": 3157,
+    "official": false,
+    "tools": [
+      {
+        "name": "text",
+        "description": "模式自动清除 Markdown 语法，提供纯文本推送效果",
+        "tokenCost": 68
+      },
+      {
+        "name": "10",
+        "description": "2025.11.17",
+        "tokenCost": 63
+      },
+      {
+        "name": "88",
+        "description": "2025.11.13",
+        "tokenCost": 63
+      },
+      {
+        "name": "20",
+        "description": "2025.10.29",
+        "tokenCost": 63
+      },
+      {
+        "name": "Eason",
+        "description": "1",
+        "tokenCost": 61
+      },
+      {
+        "name": "Ocean",
+        "description": "20",
+        "tokenCost": 61
+      },
+      {
+        "name": "daily",
+        "description": "current",
+        "tokenCost": 62
+      },
+      {
+        "name": "morning_evening",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "keyword",
+        "description": "> 💡 详细配置教程见 [推送内容怎么显示？](#7-推送内容怎么显示) 和 [什么时候给我推送？](#8-什么时候给我推送)\n\n### **精准内容筛选**\n\n设置个人关键词（如：AI、比亚迪、教育政策），只推送相关热点，过滤无关信息\n\n> 💡 **基础配置教程**：[关键词配置 - 基础语法](#关键词基础语法)\n>\n> 💡 **高级配置教程**：[关键词配置 - 高级配置](#关键词高级配置)\n>\n> 💡 也可以不做筛选，完整推送所有热点（将 frequency_words.txt 留空）\n\n### **AI 智能筛选新闻**（v6.5.0 新增）\n\n用自然语言描述你的兴趣，AI",
+        "tokenCost": 284
+      },
+      {
+        "name": "CLOUDFLARE_API_TOKEN",
+        "description": "上一步创建的 API Token",
+        "tokenCost": 65
+      },
+      {
+        "name": "CLOUDFLARE_ACCOUNT_ID",
+        "description": "你的 Cloudflare Account ID",
+        "tokenCost": 67
+      },
+      {
+        "name": "CLOUDFLARE_PROJECT_NAME",
+        "description": "Cloudflare Pages 项目名（如 `trendradar`）",
+        "tokenCost": 71
+      },
+      {
+        "name": "587",
+        "description": "TLS",
+        "tokenCost": 61
+      },
+      {
+        "name": "465",
+        "description": "SSL",
+        "tokenCost": 61
+      },
+      {
+        "name": "S3_BUCKET_NAME",
+        "description": "存储桶名称（如 `trendradar-data`）",
+        "tokenCost": 68
+      },
+      {
+        "name": "S3_ACCESS_KEY_ID",
+        "description": "访问密钥 ID（Access Key ID）",
+        "tokenCost": 67
+      },
+      {
+        "name": "S3_SECRET_ACCESS_KEY",
+        "description": "访问密钥（Secret Access Key）",
+        "tokenCost": 67
+      },
+      {
+        "name": "S3_ENDPOINT_URL",
+        "description": "S3 API 端点（如 R2：`https://<account-id>.r2.cloudflarestorage.com`）",
+        "tokenCost": 78
+      },
+      {
+        "name": "S3_REGION",
+        "description": "区域（默认 `auto`，部分服务商可能需要指定）",
+        "tokenCost": 68
+      },
+      {
+        "name": "true",
+        "description": "配置位置 ↑ → 热点条数 ↓",
+        "tokenCost": 65
+      },
+      {
+        "name": "FEISHU_WEBHOOK_URL",
+        "description": "`notification.channels.feishu.webhook_url`",
+        "tokenCost": 72
+      },
+      {
+        "name": "AI_ANALYSIS_ENABLED",
+        "description": "`ai_analysis.enabled`",
+        "tokenCost": 66
+      },
+      {
+        "name": "AI_API_KEY",
+        "description": "`ai.api_key`",
+        "tokenCost": 64
+      },
+      {
+        "name": "AI_PROVIDER",
+        "description": "`ai.provider`",
+        "tokenCost": 64
+      },
+      {
+        "name": "mode",
+        "description": "`daily`",
+        "tokenCost": 62
+      },
+      {
+        "name": "display_mode",
+        "description": "`keyword`",
+        "tokenCost": 63
+      },
+      {
+        "name": "rank_threshold",
+        "description": "`5`",
+        "tokenCost": 61
+      },
+      {
+        "name": "sort_by_position_first",
+        "description": "`false`",
+        "tokenCost": 62
+      },
+      {
+        "name": "max_news_per_keyword",
+        "description": "`0`",
+        "tokenCost": 61
+      },
+      {
+        "name": "platform",
+        "description": "**按平台聚合**",
+        "tokenCost": 63
+      },
+      {
+        "name": "hotlist",
+        "description": "`true`",
+        "tokenCost": 62
+      },
+      {
+        "name": "new_items",
+        "description": "`false`",
+        "tokenCost": 62
+      },
+      {
+        "name": "rss",
+        "description": "`true`",
+        "tokenCost": 62
+      },
+      {
+        "name": "standalone",
+        "description": "`false`",
+        "tokenCost": 62
+      },
+      {
+        "name": "ai_analysis",
+        "description": "`true`",
+        "tokenCost": 62
+      },
+      {
+        "name": "always_on",
+        "description": "全天候监控",
+        "tokenCost": 62
+      },
+      {
+        "name": "office_hours",
+        "description": "办公时间",
+        "tokenCost": 62
+      },
+      {
+        "name": "night_owl",
+        "description": "夜猫子",
+        "tokenCost": 61
+      },
+      {
+        "name": "custom",
+        "description": "完全自定义",
+        "tokenCost": 62
+      },
+      {
+        "name": "STORAGE_BACKEND",
+        "description": "`remote`",
+        "tokenCost": 63
+      },
+      {
+        "name": "AI_MODEL",
+        "description": "`deepseek/deepseek-chat`",
+        "tokenCost": 67
+      },
+      {
+        "name": "AI_API_BASE",
+        "description": "(自动)",
+        "tokenCost": 62
+      },
+      {
+        "name": "AI_TEMPERATURE",
+        "description": "`1.0`",
+        "tokenCost": 62
+      },
+      {
+        "name": "AI_MAX_TOKENS",
+        "description": "`5000`",
+        "tokenCost": 62
+      },
+      {
+        "name": "AI_TIMEOUT",
+        "description": "`120`",
+        "tokenCost": 62
+      },
+      {
+        "name": "AI_NUM_RETRIES",
+        "description": "`2`",
+        "tokenCost": 61
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/ChromeDevTools/chrome-devtools-mcp",
+    "name": "chrome-devtools-mcp",
+    "description": "Chrome DevTools for coding agents",
+    "repoUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "homepageUrl": "https://developer.chrome.com/docs/devtools/agents",
+    "packageRegistry": "npm",
+    "packageName": "chrome-devtools-mcp",
+    "installCommand": "npx -y chrome-devtools-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"chrome-devtools-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"chrome-devtools-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 55056,
+    "forks": 4579,
+    "openIssues": 128,
+    "lastPushedAt": "2026-11-10T10:53:53Z",
+    "tokenCostEstimate": 160,
+    "official": false,
+    "tools": []
+  },
+  {
+    "canonicalKey": "github.com/DeusData/codebase-memory-mcp",
+    "name": "codebase-memory-mcp",
+    "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.",
+    "repoUrl": "https://github.com/DeusData/codebase-memory-mcp",
+    "homepageUrl": "https://deusdata.github.io/codebase-memory-mcp/",
+    "packageRegistry": "none",
+    "packageName": "codebase-memory-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"codebase-memory-mcp\": {\n      \"command\": \"codebase-memory-mcp\",\n      \"args\": []\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 48449,
+    "forks": 4013,
+    "openIssues": 556,
+    "lastPushedAt": "2026-11-10T01:49:49Z",
+    "tokenCostEstimate": 9328,
+    "official": false,
+    "tools": [
+      {
+        "name": "HTTP",
+        "description": "route ↔ call-site matching with confidence scoring",
+        "tokenCost": 75
+      },
+      {
+        "name": "CALLS",
+        "description": "a callable is invoked at the source site",
+        "tokenCost": 72
+      },
+      {
+        "name": "CALL_REFERENCE",
+        "description": "a callable is used at a supported reference site (for example, a direct value argument) and resolves to one exact target",
+        "tokenCost": 95
+      },
+      {
+        "name": "USAGE",
+        "description": "an identifier is used, but a unique callable target is not proven (including ambiguous or complex expressions)",
+        "tokenCost": 92
+      },
+      {
+        "name": "SPAWNS",
+        "description": "the caller starts another program (`subprocess.run`, `exec.Command`, `posix_spawn`, `Process.Start`, a shell command or Make recipe running a program by path, ...); the target is a `Process` node named after the program, or `<dynamic>` when the program is not a literal. When a shell script, Make rec",
+        "tokenCost": 302
+      },
+      {
+        "name": "INFRA_MAPS",
+        "description": "a Kubernetes Service to each workload whose pod labels carry every `key: value` of the Service's selector, within one namespace",
+        "tokenCost": 97
+      },
+      {
+        "name": "CONNECTS_TO",
+        "description": "a Kubernetes workload or compose service to the Service its containers' environment addresses (`PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550`, a URL's host, `<svc>.<ns>.svc...`, a bare name on an `*_ADDR` / `*_HOST` / `*_URL` / ... key; compose: the project's `.env` interpolated): a Kube",
+        "tokenCost": 190
+      },
+      {
+        "name": "DEPLOYS",
+        "description": "what puts manifests, kustomizations or charts on a cluster, to what it puts there: a Flux Kustomization or Argo Application to the kustomizations / manifests / chart of its path, a Flux HelmRelease to its chart (`spec.chart` or `chartRef` → OCIRepository), a shell command or Make recipe (`kubectl ap",
+        "tokenCost": 359
+      },
+      {
+        "name": "DEPENDS_ON",
+        "description": "a Helm chart to the charts it declares (the local chart for a resolvable `file://` repository, otherwise an external `Chart`; the edge keeps `repository`), and a `go.mod` / `requirements.txt` file to an external `Package`; a Dockerfile to the `Image`s it builds on (`via: from`, `copy-from`); an `Ima",
+        "tokenCost": 219
+      },
+      {
+        "name": "CONFIGURES",
+        "description": "code reading an environment variable to the shared `EnvVar` of that name (`strategy: env_access`); a Kubernetes container, compose service or Dockerfile (`ENV` of the image) setting one to that container's own `EnvVar` (`strategy: env_set`, with `source`: `value`, `configMapKeyRef`, `secretKeyRef`, ",
+        "tokenCost": 239
+      },
+      {
+        "name": "OVERRIDE",
+        "description": "with `via: patch`: a Kustomize patch to each object of its kustomization's build it changes (child → base): a patch file's documents to the object of the same kind and name; an inline patch (from the kustomization) or a JSON6902 operation file to what its `target` selects (group, version, kind, name",
+        "tokenCost": 217
+      },
+      {
+        "name": "DATA_FLOWS",
+        "description": "with arg-to-param mapping + field access chains",
+        "tokenCost": 74
+      },
+      {
+        "name": "SIMILAR_TO",
+        "description": "(MinHash + LSH near-clone detection, Jaccard scored)",
+        "tokenCost": 75
+      },
+      {
+        "name": "SEMANTICALLY_RELATED",
+        "description": "(vocabulary-mismatch, same-language, score ≥ 0.80)",
+        "tokenCost": 75
+      },
+      {
+        "name": "Auto-sync",
+        "description": "Background watcher detects file changes in projects registered by active MCP sessions, including successful explicit `index_repository` targets, and re-indexes them automatically.",
+        "tokenCost": 112
+      },
+      {
+        "name": "Format",
+        "description": "SQLite database, indexes stripped, `VACUUM INTO` compacted, then zstd 1.5.7 compressed (8 to 13:1 ratio typical)",
+        "tokenCost": 92
+      },
+      {
+        "name": "Bootstrap",
+        "description": "when no local DB exists but the artifact is present, `index_repository` imports the artifact first, then runs incremental indexing, reusing the shared baseline where possible",
+        "tokenCost": 110
+      },
+      {
+        "name": "Optional",
+        "description": "shared export is opt-in, and Git commits remain your choice. Add `.codebase-memory/` to `.gitignore` if you prefer everyone to reindex from scratch.",
+        "tokenCost": 103
+      },
+      {
+        "name": "Clauses",
+        "description": "`MATCH`, `OPTIONAL MATCH`, multiple `MATCH`, `WHERE`, `WITH` (+ `WITH … WHERE`), `RETURN`, `ORDER BY`, `SKIP`, `LIMIT`, `DISTINCT`, `UNWIND`, `UNION` / `UNION ALL`, `CASE`.",
+        "tokenCost": 110
+      },
+      {
+        "name": "Patterns",
+        "description": "labelled nodes, label alternation `(n:A|B)`, relationship types/direction, variable-length paths `[*1..3]`, inline property maps.",
+        "tokenCost": 97
+      },
+      {
+        "name": "WHERE",
+        "description": "`= <> < <= > >=`, `AND/OR/XOR/NOT`, `IN`, `CONTAINS`, `STARTS WITH`, `ENDS WITH`, `IS [NOT] NULL`, regex `=~`, label test `n:Label`, and `EXISTS { (n)-[:TYPE]->() }` (single-hop existence; great for dead-code, e.g. `WHERE NOT EXISTS { (f)<-[:CALLS]-() }`).",
+        "tokenCost": 134
+      },
+      {
+        "name": "Aggregates",
+        "description": "`count` (+`DISTINCT`), `sum`, `avg`, `min`, `max`, `collect`.",
+        "tokenCost": 78
+      },
+      {
+        "name": "Functions",
+        "description": "`labels`, `type`, `id`, `keys`, `properties`; `toLower/toUpper/toString/toInteger/toFloat/toBoolean`; `size`, `length`, `trim/ltrim/rtrim`, `reverse`; `coalesce`, `substring`, `replace`, `left`, `right`.",
+        "tokenCost": 118
+      },
+      {
+        "name": "VirusTotal",
+        "description": "all 24 executable candidates (unstripped, debug-stripped and stripped) across the eight release products are scanned before smoke/soak (clean is preferred and only the single-Microsoft `!ml` tolerance documented in [SECURITY.md](SECURITY.md#our-release-policy) may pass; the number of engines that re",
+        "tokenCost": 324
+      },
+      {
+        "name": "Component",
+        "description": "What it adds",
+        "tokenCost": 64
+      },
+      {
+        "name": "File",
+        "description": "Contents",
+        "tokenCost": 63
+      },
+      {
+        "name": "Workspace",
+        "description": "What you can do",
+        "tokenCost": 65
+      },
+      {
+        "name": "Layer",
+        "description": "What it does",
+        "tokenCost": 64
+      },
+      {
+        "name": "Mode",
+        "description": "Use it for",
+        "tokenCost": 63
+      },
+      {
+        "name": "full",
+        "description": "Full indexing with semantic analysis. This is the default.",
+        "tokenCost": 77
+      },
+      {
+        "name": "moderate",
+        "description": "A filtered index with semantic analysis.",
+        "tokenCost": 72
+      },
+      {
+        "name": "fast",
+        "description": "A filtered index without semantic analysis.",
+        "tokenCost": 73
+      },
+      {
+        "name": "cross-repo-intelligence",
+        "description": "Link services across indexed projects, optionally limited by `target_projects`.",
+        "tokenCost": 83
+      },
+      {
+        "name": "Operation",
+        "description": "Time",
+        "tokenCost": 62
+      },
+      {
+        "name": "Platform",
+        "description": "Archive",
+        "tokenCost": 62
+      },
+      {
+        "name": "Package",
+        "description": "Contents",
+        "tokenCost": 63
+      },
+      {
+        "name": "codebase-memory-mcp-ui",
+        "description": "Server with CBM Lens embedded (`--ui=true` works)",
+        "tokenCost": 74
+      },
+      {
+        "name": "graph-ui",
+        "description": "Just the built CBM Lens assets (`dist/`)",
+        "tokenCost": 72
+      },
+      {
+        "name": "Requirement",
+        "description": "Check",
+        "tokenCost": 62
+      },
+      {
+        "name": "Suite",
+        "description": "Count",
+        "tokenCost": 62
+      },
+      {
+        "name": "darwin",
+        "description": "windows> <amd64",
+        "tokenCost": 65
+      },
+      {
+        "name": "Agent",
+        "description": "Activation",
+        "tokenCost": 63
+      },
+      {
+        "name": "Detected",
+        "description": "`~/.claude.json`",
+        "tokenCost": 65
+      },
+      {
+        "name": "Zed",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "OpenCode",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Antigravity",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Aider",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "KiloCode",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Cursor",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Windsurf",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "OpenClaw",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Kiro",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Junie",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Hermes",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "OpenHands",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Cline",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Warp",
+        "description": "Detected, skill only",
+        "tokenCost": 66
+      },
+      {
+        "name": "Crush",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Goose",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Amp",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Tabnine",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Conditional",
+        "description": "Existing `~/.continue/config.yaml` or `$CBM_CONTINUE_CONFIG_PATH`",
+        "tokenCost": 79
+      },
+      {
+        "name": "TRAE",
+        "description": "Conditional",
+        "tokenCost": 64
+      },
+      {
+        "name": "Pochi",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "Pi",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "agentty",
+        "description": "Detected",
+        "tokenCost": 63
+      },
+      {
+        "name": "index_repository",
+        "description": "Index a repository into the graph. A successful call from an active MCP session registers the target for auto-sync while that session remains connected (under `daemon start`, also after it disconnects), subject to the global `auto_watch` setting; CLI calls do not register watches. Waits for the whol",
+        "tokenCost": 182
+      },
+      {
+        "name": "list_projects",
+        "description": "List indexed projects with paging; use `detail: \"stats\"` for node/edge counts and database sizes.",
+        "tokenCost": 88
+      },
+      {
+        "name": "delete_project",
+        "description": "Remove a project and all its graph data, including its ADR sidecar (`<db>.adr.db`).",
+        "tokenCost": 84
+      },
+      {
+        "name": "index_status",
+        "description": "Check indexing status of a project.",
+        "tokenCost": 70
+      },
+      {
+        "name": "check_index_coverage",
+        "description": "Check whether exact paths or a scope are indexed and fresh. A clean result means no recorded gap, not proof of completeness.",
+        "tokenCost": 96
+      },
+      {
+        "name": "search_graph",
+        "description": "Structural, BM25, and semantic search. Page structural rows with `offset`/`limit` and ranked semantic rows independently with `semantic_offset`/`semantic_limit`.",
+        "tokenCost": 106
+      },
+      {
+        "name": "trace_path",
+        "description": "Trace callers, callees, data flow, or cross-service paths (alias: `trace_call_path`). Depth 1 to 15; tests are excluded by default. `mode`: `calls` (default), `data_flow`, `cross_service`, `topology` (Kubernetes objects, routes, controllers and what they deploy; start at a Resource or Route), `deplo",
+        "tokenCost": 235
+      },
+      {
+        "name": "detect_changes",
+        "description": "Map git diff to affected symbols + blast radius with risk classification.",
+        "tokenCost": 81
+      },
+      {
+        "name": "query_graph",
+        "description": "Execute Cypher-like graph queries (read-only).",
+        "tokenCost": 74
+      },
+      {
+        "name": "get_graph_schema",
+        "description": "Node/edge counts, relationship patterns, property definitions per label. Run this first.",
+        "tokenCost": 86
+      },
+      {
+        "name": "compare_graphs",
+        "description": "Compare two indexed snapshots: node/edge additions and removals between a base and a target.",
+        "tokenCost": 87
+      },
+      {
+        "name": "get_code_snippet",
+        "description": "Read source code for a function by qualified name.",
+        "tokenCost": 75
+      },
+      {
+        "name": "get_file_outline",
+        "description": "Declaration outline of one repository-relative file in source order, with optional label filter and paging.",
+        "tokenCost": 91
+      },
+      {
+        "name": "get_architecture",
+        "description": "Codebase overview: languages, packages, routes, hotspots, clusters, ADR.",
+        "tokenCost": 81
+      },
+      {
+        "name": "search_code",
+        "description": "Grep-like text search within indexed project files.",
+        "tokenCost": 75
+      },
+      {
+        "name": "manage_adr",
+        "description": "CRUD for Architecture Decision Records (`get` reads, `update` replaces the whole document, `set_sections` rewrites only the named sections and leaves every other byte untouched, `sections` lists headings). Query modes do not wait behind a same-project reindex; writes remain serialized.",
+        "tokenCost": 142
+      },
+      {
+        "name": "ingest_traces",
+        "description": "Store observed call paths or caller/callee pairs under a run label. Both endpoints must resolve to indexed symbols; unresolved names are reported.",
+        "tokenCost": 102
+      },
+      {
+        "name": "Variable",
+        "description": "Default",
+        "tokenCost": 62
+      },
+      {
+        "name": "CBM_ALLOWED_ROOT",
+        "description": "*(unset)*",
+        "tokenCost": 63
+      },
+      {
+        "name": "CBM_CACHE_DIR",
+        "description": "`~/.cache/codebase-memory-mcp`",
+        "tokenCost": 69
+      },
+      {
+        "name": "CBM_DIAGNOSTICS",
+        "description": "`false`",
+        "tokenCost": 62
+      },
+      {
+        "name": "CBM_DOWNLOAD_URL",
+        "description": "*(GitHub releases)*",
+        "tokenCost": 66
+      },
+      {
+        "name": "CBM_LOG_LEVEL",
+        "description": "role-aware",
+        "tokenCost": 63
+      },
+      {
+        "name": "CBM_WORKERS",
+        "description": "*(detected)*",
+        "tokenCost": 64
+      },
+      {
+        "name": "CBM_MEM_BUDGET_MB",
+        "description": "*(detected)*",
+        "tokenCost": 64
+      },
+      {
+        "name": "CBM_DUMP_VERIFY_MIN_RATIO",
+        "description": "`0.5`",
+        "tokenCost": 62
+      },
+      {
+        "name": "Problem",
+        "description": "Fix",
+        "tokenCost": 61
+      },
+      {
+        "name": "Language",
+        "description": "What it handles",
+        "tokenCost": 65
+      },
+      {
+        "name": "Tier",
+        "description": "Score",
+        "tokenCost": 62
+      },
+      {
+        "name": "Binary",
+        "description": "SHA-256 prefix",
+        "tokenCost": 64
+      },
+      {
+        "name": "linux-amd64",
+        "description": "`a831cdcafaed7b1f7c23...`",
+        "tokenCost": 68
+      },
+      {
+        "name": "linux-arm64",
+        "description": "`7812062c19030de15ae2...`",
+        "tokenCost": 68
+      },
+      {
+        "name": "linux-amd64-portable",
+        "description": "`ce11c141431aeadd7885...`",
+        "tokenCost": 68
+      },
+      {
+        "name": "linux-arm64-portable",
+        "description": "`403d0fab6204e7129167...`",
+        "tokenCost": 68
+      },
+      {
+        "name": "darwin-amd64",
+        "description": "`69ca71b4b62fe2336778...`",
+        "tokenCost": 68
+      },
+      {
+        "name": "darwin-arm64",
+        "description": "`a67b7ccead5d2ca85205...`",
+        "tokenCost": 68
+      },
+      {
+        "name": "windows-amd64",
+        "description": "`7edcd3807ebcfd85ec19...`",
+        "tokenCost": 68
+      },
+      {
+        "name": "windows-arm64",
+        "description": "`5615aa31e3cdbe6155e7...`",
+        "tokenCost": 68
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/reactive-resume/reactive-resume",
+    "name": "reactive-resume",
+    "description": "A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!",
+    "repoUrl": "https://github.com/reactive-resume/reactive-resume",
+    "homepageUrl": "https://rxresu.me",
+    "packageRegistry": "npm",
+    "packageName": "reactive-resume",
+    "installCommand": "npx -y reactive-resume",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"reactive-resume\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"reactive-resume\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 45574,
+    "forks": 4941,
+    "openIssues": 18,
+    "lastPushedAt": "2026-11-08T20:43:39Z",
+    "tokenCostEstimate": 1035,
+    "official": false,
+    "tools": [
+      {
+        "name": "PostgreSQL",
+        "description": "— Accounts, documents, applications, and assistant conversations",
+        "tokenCost": 79
+      },
+      {
+        "name": "Redis",
+        "description": "(optional) — Shared coordination across instances and resumable assistant replies",
+        "tokenCost": 84
+      },
+      {
+        "name": "SMTP",
+        "description": "(optional) — Verification and password-reset emails",
+        "tokenCost": 75
+      },
+      {
+        "name": "Category",
+        "description": "Technology",
+        "tokenCost": 63
+      },
+      {
+        "name": "Server",
+        "description": "Hono on Node.js 24 or Cloudflare Workers",
+        "tokenCost": 72
+      },
+      {
+        "name": "Language",
+        "description": "TypeScript",
+        "tokenCost": 63
+      },
+      {
+        "name": "Monorepo",
+        "description": "pnpm and Turborepo",
+        "tokenCost": 66
+      },
+      {
+        "name": "Database",
+        "description": "PostgreSQL with Drizzle ORM",
+        "tokenCost": 68
+      },
+      {
+        "name": "API",
+        "description": "oRPC, OpenAPI REST, and MCP",
+        "tokenCost": 68
+      },
+      {
+        "name": "Auth",
+        "description": "Better Auth",
+        "tokenCost": 64
+      },
+      {
+        "name": "Styling",
+        "description": "Tailwind CSS",
+        "tokenCost": 64
+      },
+      {
+        "name": "TipTap",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "Lingui",
+        "description": "## Documentation\n\nThe full documentation lives at [docs.rxresu.me](https://docs.rxresu.me):",
+        "tokenCost": 86
+      },
+      {
+        "name": "Description",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "Option",
+        "description": "Best for",
+        "tokenCost": 63
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/bytedance/UI-TARS-desktop",
+    "name": "UI-TARS-desktop",
+    "description": "The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI Models and Agent Infra",
+    "repoUrl": "https://github.com/bytedance/UI-TARS-desktop",
+    "homepageUrl": "https://agent-tars.com",
+    "packageRegistry": "npm",
+    "packageName": "UI-TARS-desktop",
+    "installCommand": "npx -y UI-TARS-desktop",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"ui-tars-desktop\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"UI-TARS-desktop\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 39590,
+    "forks": 4029,
+    "openIssues": 512,
+    "lastPushedAt": "2026-10-09T01:29:53Z",
+    "tokenCostEstimate": 64,
+    "official": false,
+    "tools": [
+      {
+        "name": "Instruction",
+        "description": "Local Operator",
+        "tokenCost": 64
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/DayuanJiang/next-ai-draw-io",
+    "name": "next-ai-draw-io",
+    "description": "Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.",
+    "repoUrl": "https://github.com/DayuanJiang/next-ai-draw-io",
+    "homepageUrl": "https://next-ai-drawio.jiang.jp/",
+    "packageRegistry": "npm",
+    "packageName": "next-ai-draw-io",
+    "installCommand": "npx -y next-ai-draw-io",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"next-ai-draw-io\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"next-ai-draw-io\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 36859,
+    "forks": 3843,
+    "openIssues": 41,
+    "lastPushedAt": "2026-11-10T11:10:16Z",
+    "tokenCostEstimate": 259,
+    "official": false,
+    "tools": [
+      {
+        "name": "Platform",
+        "description": "How",
+        "tokenCost": 61
+      },
+      {
+        "name": "Vercel",
+        "description": "[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDayuanJiang%2Fnext-ai-draw-io) Set the same environment variables in the Vercel dashboard as in your `.env.local`",
+        "tokenCost": 128
+      },
+      {
+        "name": "Docker",
+        "description": "[Docker guide](./docs/en/docker.md)",
+        "tokenCost": 70
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/github/github-mcp-server",
+    "name": "github-mcp-server",
+    "description": "GitHub's official MCP Server",
+    "repoUrl": "https://github.com/github/github-mcp-server",
+    "packageRegistry": "none",
+    "packageName": "github-mcp-server",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"github-mcp-server\": {\n      \"command\": \"github-mcp-server\",\n      \"args\": []\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 34361,
+    "forks": 5322,
+    "openIssues": 444,
+    "lastPushedAt": "2026-11-09T18:56:03Z",
+    "tokenCostEstimate": 160,
+    "official": false,
+    "tools": []
+  },
+  {
+    "canonicalKey": "github.com/mksglu/context-mode",
+    "name": "context-mode",
+    "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+    "repoUrl": "https://github.com/mksglu/context-mode",
+    "homepageUrl": "https://contextmode.ai",
+    "packageRegistry": "npm",
+    "packageName": "context-mode",
+    "installCommand": "npx -y context-mode",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"context-mode\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"context-mode\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 33778,
+    "forks": 2312,
+    "openIssues": 25,
+    "lastPushedAt": "2026-11-10T03:23:18Z",
+    "tokenCostEstimate": 160,
+    "official": false,
+    "tools": []
+  },
+  {
+    "canonicalKey": "github.com/oraios/serena",
+    "name": "serena",
+    "description": "A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent",
+    "repoUrl": "https://github.com/oraios/serena",
+    "homepageUrl": "https://oraios.github.io/serena",
+    "packageRegistry": "pypi",
+    "packageName": "serena",
+    "installCommand": "uvx serena",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"serena\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"serena\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 31263,
+    "forks": 2136,
+    "openIssues": 153,
+    "lastPushedAt": "2026-11-09T17:39:00Z",
+    "tokenCostEstimate": 314,
+    "official": false,
+    "tools": [
+      {
+        "name": "Capability",
+        "description": "Language Servers",
+        "tokenCost": 65
+      },
+      {
+        "name": "yes",
+        "description": "yes",
+        "tokenCost": 61
+      },
+      {
+        "name": "--",
+        "description": "yes",
+        "tokenCost": 61
+      },
+      {
+        "name": "rename",
+        "description": "yes (only symbols)",
+        "tokenCost": 66
+      },
+      {
+        "name": "inline",
+        "description": "--",
+        "tokenCost": 61
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/assafelovic/gpt-researcher",
+    "name": "gpt-researcher",
+    "description": "An autonomous agent that conducts deep research on any data using any LLM providers",
+    "repoUrl": "https://github.com/assafelovic/gpt-researcher",
+    "homepageUrl": "https://gptr.dev",
+    "packageRegistry": "pypi",
+    "packageName": "gpt-researcher",
+    "installCommand": "uvx gpt-researcher",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"gpt-researcher\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"gpt-researcher\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 30616,
+    "forks": 4207,
+    "openIssues": 15,
+    "lastPushedAt": "2026-11-09T15:17:21Z",
+    "tokenCostEstimate": 243,
+    "official": false,
+    "tools": [
+      {
+        "name": "Needs",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "TYPESAFE_API_KEY",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "nothing",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "keyword",
+        "description": "embeddings",
+        "tokenCost": 63
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/yikart/AiToEarn",
+    "name": "AiToEarn",
+    "description": "Let's use AI to Earn!",
+    "repoUrl": "https://github.com/yikart/AiToEarn",
+    "homepageUrl": "https://aitoearn.ai/",
+    "packageRegistry": "npm",
+    "packageName": "AiToEarn",
+    "installCommand": "npx -y AiToEarn",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"aitoearn\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"AiToEarn\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 27561,
+    "forks": 4591,
+    "openIssues": 6,
+    "lastPushedAt": "2026-11-09T09:08:45Z",
+    "tokenCostEstimate": 691,
+    "official": false,
+    "tools": [
+      {
+        "name": "2026-06-23",
+        "description": "[v2.5](https://github.com/yikart/AiToEarn/releases/tag/v2.5.0)",
+        "tokenCost": 78
+      },
+      {
+        "name": "2026-05-21",
+        "description": "[v2.4](https://github.com/yikart/AiToEarn/releases/tag/v2.4.0)",
+        "tokenCost": 78
+      },
+      {
+        "name": "2026-03-26",
+        "description": "[v2.1](https://www.aitoearn.ai/)",
+        "tokenCost": 70
+      },
+      {
+        "name": "2026-02-07",
+        "description": "[v1.8](https://www.aitoearn.ai/)",
+        "tokenCost": 70
+      },
+      {
+        "name": "2025-12-15",
+        "description": "[v1.4.3](https://github.com/yikart/AiToEarn/releases/tag/v1.4.3)",
+        "tokenCost": 79
+      },
+      {
+        "name": "2025-11-28",
+        "description": "[v1.4.0](https://github.com/yikart/AiToEarn/releases/tag/v1.4.0)",
+        "tokenCost": 79
+      },
+      {
+        "name": "2025-11-12",
+        "description": "[v1.3.2](https://github.com/yikart/AiToEarn/releases/tag/v1.3.2)",
+        "tokenCost": 79
+      },
+      {
+        "name": "2025-09-16",
+        "description": "[v1.0.18](https://github.com/yikart/AiToEarn/releases/tag/v1.0.18)",
+        "tokenCost": 79
+      },
+      {
+        "name": "2025-02-26",
+        "description": "[v0.1.1](https://github.com/yikart/AiToEarn/releases/tag/v0.1.1)",
+        "tokenCost": 79
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/activepieces/activepieces",
+    "name": "activepieces",
+    "description": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "repoUrl": "https://github.com/activepieces/activepieces",
+    "homepageUrl": "https://www.activepieces.com",
+    "packageRegistry": "npm",
+    "packageName": "activepieces",
+    "installCommand": "npx -y activepieces",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"activepieces\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"activepieces\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 25462,
+    "forks": 4449,
+    "openIssues": 924,
+    "lastPushedAt": "2026-11-10T13:08:18Z",
+    "tokenCostEstimate": 160,
+    "official": false,
+    "tools": []
+  },
+  {
+    "canonicalKey": "github.com/pascalorg/editor",
+    "name": "editor",
+    "description": "Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.",
+    "repoUrl": "https://github.com/pascalorg/editor",
+    "homepageUrl": "https://editor.pascal.app",
+    "packageRegistry": "npm",
+    "packageName": "editor",
+    "installCommand": "npx -y editor",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"editor\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"editor\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 25427,
+    "forks": 3158,
+    "openIssues": 52,
+    "lastPushedAt": "2026-11-10T13:01:21Z",
+    "tokenCostEstimate": 160,
+    "official": false,
+    "tools": []
+  },
+  {
+    "canonicalKey": "github.com/modelcontextprotocol/python-sdk",
+    "name": "python-sdk",
+    "description": "The official Python SDK for Model Context Protocol servers and clients",
+    "repoUrl": "https://github.com/modelcontextprotocol/python-sdk",
+    "homepageUrl": "https://py.sdk.modelcontextprotocol.io/",
+    "packageRegistry": "pypi",
+    "packageName": "python-sdk",
+    "installCommand": "uvx python-sdk",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"python-sdk\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"python-sdk\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 24820,
+    "forks": 4119,
+    "openIssues": 403,
+    "lastPushedAt": "2026-11-05T13:38:56Z",
+    "tokenCostEstimate": 160,
+    "official": true,
+    "tools": []
+  },
+  {
+    "canonicalKey": "github.com/czlonkowski/n8n-mcp",
+    "name": "n8n-mcp",
+    "description": "A MCP for Claude Desktop / Claude Code / Windsurf / Cursor to build n8n workflows for you ",
+    "repoUrl": "https://github.com/czlonkowski/n8n-mcp",
+    "homepageUrl": "https://www.n8n-mcp.com/",
+    "packageRegistry": "npm",
+    "packageName": "n8n-mcp",
+    "installCommand": "npx -y n8n-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"n8n-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"n8n-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 23235,
+    "forks": 3682,
+    "openIssues": 60,
+    "lastPushedAt": "2026-11-09T12:08:18Z",
+    "tokenCostEstimate": 356,
+    "official": false,
+    "tools": [
+      {
+        "name": "Documentation",
+        "description": "86% coverage from official n8n docs (including AI nodes)",
+        "tokenCost": 76
+      },
+      {
+        "name": "N8N_CF_CLIENT_ID",
+        "description": "Cloudflare Access Client ID",
+        "tokenCost": 68
+      },
+      {
+        "name": "N8N_CF_CLIENT_SECRET",
+        "description": "Cloudflare Access Client Secret",
+        "tokenCost": 69
+      },
+      {
+        "name": "N8N_MCP_ACCESS_TOKEN",
+        "description": "MCP API key from n8n Settings → Instance-level MCP → set MCP status to Enabled. This is a separate secret from `N8N_API_KEY` and should be stored the same way. The MCP endpoint is derived from `N8N_API_URL`; instances that serve MCP from a split host (`N8N_MCP_BASE_URL`) are not supported.",
+        "tokenCost": 143
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/1Panel-dev/MaxKB",
+    "name": "MaxKB",
+    "description": "🔥 MaxKB is an open-source platform for building enterprise-grade agents.  强大易用的开源企业级智能体平台。",
+    "repoUrl": "https://github.com/1Panel-dev/MaxKB",
+    "homepageUrl": "https://maxkb.cn",
+    "packageRegistry": "pypi",
+    "packageName": "MaxKB",
+    "installCommand": "uvx MaxKB",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"maxkb\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"MaxKB\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 23136,
+    "forks": 3216,
+    "openIssues": 25,
+    "lastPushedAt": "2026-11-10T12:56:09Z",
+    "tokenCostEstimate": 105,
+    "official": false,
+    "tools": [
+      {
+        "name": "Model-Agnostic",
+        "description": "Supports various large models, including private models (such as DeepSeek, Llama, Qwen, etc.) and public models (like OpenAI, Claude, Gemini, MiniMax, etc.).",
+        "tokenCost": 105
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/Evil0ctal/Douyin_TikTok_Download_API",
+    "name": "Douyin_TikTok_Download_API",
+    "description": "🚀 自托管的抖音、TikTok、B 站数据采集与无水印视频下载 API，支持 AI agent 通过 MCP 调用与离线语音转文字，Docker 一键部署。| Self-hosted TikTok, Douyin & Bilibili scraper and no-watermark video downloader — async REST API, MCP server for AI agents, CLI and web console, plus offline speech-to-text for downloaded videos. Self-healing identity pool, PostgreSQL archive, one docker compose up.",
+    "repoUrl": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
+    "homepageUrl": "https://douyin.wtf",
+    "packageRegistry": "pypi",
+    "packageName": "Douyin_TikTok_Download_API",
+    "installCommand": "uvx Douyin_TikTok_Download_API",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"douyin_tiktok_download_api\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"Douyin_TikTok_Download_API\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 21328,
+    "forks": 2961,
+    "openIssues": 4,
+    "lastPushedAt": "2026-11-09T13:39:03Z",
+    "tokenCostEstimate": 3014,
+    "official": false,
+    "tools": [
+      {
+        "name": "Parse",
+        "description": "a link, share text, short link, or a bare post id",
+        "tokenCost": 74
+      },
+      {
+        "name": "Archive",
+        "description": "everything parsed, so a post deleted upstream is still here",
+        "tokenCost": 77
+      },
+      {
+        "name": "Download",
+        "description": "media to your own disk, in bulk by author, skipping what you have,",
+        "tokenCost": 79
+      },
+      {
+        "name": "Transcribe",
+        "description": "a stored video to text, offline",
+        "tokenCost": 69
+      },
+      {
+        "name": "Watch",
+        "description": "an author or a post and re-collect it on a timer",
+        "tokenCost": 74
+      },
+      {
+        "name": "v4",
+        "description": "v5",
+        "tokenCost": 61
+      },
+      {
+        "name": "Interface",
+        "description": "A single PyWebIO page",
+        "tokenCost": 66
+      },
+      {
+        "name": "REST",
+        "description": "REST, MCP and a CLI, all over the same service layer",
+        "tokenCost": 75
+      },
+      {
+        "name": "Signing",
+        "description": "X-Bogus, A_Bogus",
+        "tokenCost": 65
+      },
+      {
+        "name": "Deployment",
+        "description": "`pip install -r requirements.txt` + `python start.py`",
+        "tokenCost": 76
+      },
+      {
+        "name": "Platforms",
+        "description": "Douyin, TikTok, Bilibili",
+        "tokenCost": 67
+      },
+      {
+        "name": "Capability",
+        "description": "Douyin",
+        "tokenCost": 62
+      },
+      {
+        "name": "Bilibili",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "Comments",
+        "description": "✅",
+        "tokenCost": 61
+      },
+      {
+        "name": "Followers",
+        "description": "❌",
+        "tokenCost": 61
+      },
+      {
+        "name": "Following",
+        "description": "❌",
+        "tokenCost": 61
+      },
+      {
+        "name": "parse_url",
+        "description": "Fetch whatever a link points at — a post, an author, a short link, pasted share text",
+        "tokenCost": 84
+      },
+      {
+        "name": "get_content_history",
+        "description": "The recorded counter history of a post or an author, from the local database",
+        "tokenCost": 82
+      },
+      {
+        "name": "pool_status",
+        "description": "Identity-pool and endpoint health, so an agent can tell \"try later\" from \"broken\"",
+        "tokenCost": 84
+      },
+      {
+        "name": "download_media",
+        "description": "Store a post's media on this instance",
+        "tokenCost": 71
+      },
+      {
+        "name": "transcribe_video",
+        "description": "Turn a stored video into text",
+        "tokenCost": 69
+      },
+      {
+        "name": "get_task_result",
+        "description": "Collect a result that did not finish within the call",
+        "tokenCost": 75
+      },
+      {
+        "name": "Service",
+        "description": "Python 3.12 · FastAPI · SQLAlchemy 2.0 (async) · Alembic · Typer · structlog",
+        "tokenCost": 82
+      },
+      {
+        "name": "Transport",
+        "description": "wreq (browser TLS fingerprint emulation) · httpx",
+        "tokenCost": 74
+      },
+      {
+        "name": "Data",
+        "description": "PostgreSQL + TimescaleDB · Redis",
+        "tokenCost": 70
+      },
+      {
+        "name": "Console",
+        "description": "React 19 · TypeScript · Vite · TanStack Query · wouter · i18next",
+        "tokenCost": 79
+      },
+      {
+        "name": "Downloader",
+        "description": "Go 1.23, standard library only, statically linked into a scratch image",
+        "tokenCost": 80
+      },
+      {
+        "name": "Transcription",
+        "description": "FunASR ONNX (Paraformer, FSMN-VAD, CT-Transformer), offline, in a container with no network route",
+        "tokenCost": 88
+      },
+      {
+        "name": "Auth",
+        "description": "argon2id password hashing · API keys with scopes",
+        "tokenCost": 74
+      },
+      {
+        "name": "Protocols",
+        "description": "REST (OpenAPI) · MCP (streamable-http) · CLI",
+        "tokenCost": 73
+      },
+      {
+        "name": "Tooling",
+        "description": "uv · ruff · mypy · pytest · Docker Compose",
+        "tokenCost": 72
+      },
+      {
+        "name": "How",
+        "description": "Who for",
+        "tokenCost": 62
+      },
+      {
+        "name": "Where",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "MCP",
+        "description": "`/mcp`",
+        "tokenCost": 62
+      },
+      {
+        "name": "CLI",
+        "description": "`dtk --help`",
+        "tokenCost": 64
+      },
+      {
+        "name": "Issues",
+        "description": "[GitHub Issues](https://github.com/Evil0ctal/Douyin_TikTok_Download_API/issues) — public, keeps its history, and anyone who has hit the same thing can answer",
+        "tokenCost": 105
+      },
+      {
+        "name": "Email",
+        "description": "`Evil0ctal1985@gmail.com` — reaches one person; best for anything that does not belong in public",
+        "tokenCost": 88
+      },
+      {
+        "name": "Author",
+        "description": "[@Evil0ctal](https://github.com/Evil0ctal)",
+        "tokenCost": 72
+      },
+      {
+        "name": "Network",
+        "description": "Address",
+        "tokenCost": 62
+      },
+      {
+        "name": "Solana",
+        "description": "`HvtkxmDERbNXfCoojpdFAYN5mSWowjpXgedsG9eF7y9z`",
+        "tokenCost": 74
+      },
+      {
+        "name": "TQwSM2vjcnrdRU7gY7KNp2tCgMnK33azkT",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "0x2f210FdfD981B59eC130370E5b1Aa8A6a06fb5Ad",
+        "description": "",
+        "tokenCost": 60
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/modelscope/FunASR",
+    "name": "FunASR",
+    "description": "Open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, speaker diarization pipelines, and OpenAI-compatible/MCP serving.",
+    "repoUrl": "https://github.com/modelscope/FunASR",
+    "homepageUrl": "www.funasr.com",
+    "packageRegistry": "pypi",
+    "packageName": "FunASR",
+    "installCommand": "uvx FunASR",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"funasr\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"FunASR\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 20991,
+    "forks": 2119,
+    "openIssues": 54,
+    "lastPushedAt": "2026-11-10T10:05:44Z",
+    "tokenCostEstimate": 1699,
+    "official": false,
+    "tools": [
+      {
+        "name": "MOSS-Transcribe-Diarize",
+        "description": "brings long-form ASR, timestamps, and anonymous speaker labels to FunASR services, Docker, Kubernetes, vLLM/SGLang workflows, and FunClip. [Deploy MOSS ->](./docs/moss_transcribe_diarize.md)",
+        "tokenCost": 115
+      },
+      {
+        "name": "English",
+        "description": "[日本語](./README_ja.md)",
+        "tokenCost": 66
+      },
+      {
+        "name": "Task",
+        "description": "Checkpoint or pipeline",
+        "tokenCost": 67
+      },
+      {
+        "name": "SenseVoiceSmall",
+        "description": "Python `AutoModel`, CPU or GPU",
+        "tokenCost": 69
+      },
+      {
+        "name": "Fun-ASR-Nano",
+        "description": "`AutoModel`; split-engine `AutoModelVLLM` for the documented GPU path",
+        "tokenCost": 80
+      },
+      {
+        "name": "Fun-ASR-MLT-Nano",
+        "description": "Python `AutoModel`",
+        "tokenCost": 66
+      },
+      {
+        "name": "Paraformer-zh-streaming",
+        "description": "Streaming SDK or runtime WebSocket service",
+        "tokenCost": 72
+      },
+      {
+        "name": "Model",
+        "description": "Task",
+        "tokenCost": 62
+      },
+      {
+        "name": "Params",
+        "description": "Links",
+        "tokenCost": 62
+      },
+      {
+        "name": "ASR",
+        "description": "zh/en/ja + Chinese dialects and accents",
+        "tokenCost": 72
+      },
+      {
+        "name": "234M",
+        "description": "[⭐](https://www.modelscope.cn/models/iic/SenseVoiceSmall) [🤗](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) [GGUF](https://huggingface.co/FunAudioLLM/SenseVoiceSmall-GGUF) [paper](https://arxiv.org/abs/2407.04051)",
+        "tokenCost": 123
+      },
+      {
+        "name": "220M",
+        "description": "[⭐](https://www.modelscope.cn/models/iic/speech_paraformer-large-vad-punc_asr_nat-zh-cn-16k-common-vocab8404-pytorch/summary) [🤗](https://huggingface.co/funasr/paraformer-zh)",
+        "tokenCost": 110
+      },
+      {
+        "name": "Qwen3-ASR",
+        "description": "ASR, 52 languages",
+        "tokenCost": 65
+      },
+      {
+        "name": "GLM-ASR-Nano",
+        "description": "ASR, 17 languages",
+        "tokenCost": 65
+      },
+      {
+        "name": "Whisper-large-v3",
+        "description": "ASR + translation",
+        "tokenCost": 65
+      },
+      {
+        "name": "1550M",
+        "description": "[usage](examples/industrial_data_pretraining/whisper)",
+        "tokenCost": 76
+      },
+      {
+        "name": "Whisper-large-v3-turbo",
+        "description": "ASR + translation",
+        "tokenCost": 65
+      },
+      {
+        "name": "809M",
+        "description": "[usage](examples/industrial_data_pretraining/whisper)",
+        "tokenCost": 76
+      },
+      {
+        "name": "ct-punc",
+        "description": "Punctuation",
+        "tokenCost": 64
+      },
+      {
+        "name": "290M",
+        "description": "[⭐](https://modelscope.cn/models/iic/punc_ct-transformer_cn-en-common-vocab471067-large/summary) [🤗](https://huggingface.co/funasr/ct-punc)",
+        "tokenCost": 100
+      },
+      {
+        "name": "fsmn-vad",
+        "description": "VAD",
+        "tokenCost": 61
+      },
+      {
+        "name": "300M",
+        "description": "[⭐](https://modelscope.cn/models/iic/emotion2vec_plus_large/summary) [🤗](https://huggingface.co/emotion2vec/emotion2vec_plus_large)",
+        "tokenCost": 98
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+    "name": "Auto-claude-code-research-in-sleep",
+    "description": "ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works with Claude Code, Codex, OpenClaw, or any LLM agent.",
+    "repoUrl": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+    "packageRegistry": "pypi",
+    "packageName": "Auto-claude-code-research-in-sleep",
+    "installCommand": "uvx Auto-claude-code-research-in-sleep",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"auto-claude-code-research-in-sleep\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"Auto-claude-code-research-in-sleep\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 18970,
+    "forks": 1537,
+    "openIssues": 74,
+    "lastPushedAt": "2026-11-08T10:12:54Z",
+    "tokenCostEstimate": 19517,
+    "official": false,
+    "tools": [
+      {
+        "name": "2026-11-04",
+        "description": "— 🔎 **Community spotlight: Absent Author** — an evidence catalog and two skills for author self-checks and reviewer screening of AI-assisted papers. [Meet the project →](#absent-author)",
+        "tokenCost": 114
+      },
+      {
+        "name": "2026-11-01",
+        "description": "— ⏱️ **Goal Pulse for Codex Goals** — [HERO's Goal Pulse](https://github.com/wanshuiyin/HERO-Anti-OverDefense/tree/main/skills/goal-pulse) keeps long Goals moving with bilingual reminders every 30 minutes. On Goal start, resume, or takeover of an active Goal, the main agent reads and enables it for ",
+        "tokenCost": 216
+      },
+      {
+        "name": "2026-10-19",
+        "description": "— 🔀 **Choose reviewers inside the complete Claude Code and Codex skill packs** — use `— reviewer:` or project configuration to select Codex, Gemini/Antigravity, Grok, or Claude Code through your configured reviewer tools. See the [routing guide](skills/shared-references/reviewer-backends.md) and [C",
+        "tokenCost": 282
+      },
+      {
+        "name": "2026-10-07",
+        "description": "— 🧮 **From a mathematical statement to a checked Lean proof** — new [`/lean-formalize`](skills/lean-formalize/SKILL.md) for Claude Code and [Codex](skills/skills-codex/lean-formalize/SKILL.md). Develop proof routes, connect intermediate lemmas to the original theorem, and deliver reproducible Lean ",
+        "tokenCost": 242
+      },
+      {
+        "name": "2026-10-05",
+        "description": "— 🔌 **New [Grok](mcp-servers/grok-exec/README.md) and [Gemini / Antigravity](mcp-servers/antigravity-exec/README.md) MCP bridges** — use your existing CLI login to read files and resume conversations from Claude Code or Codex. ([#454](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+        "tokenCost": 149
+      },
+      {
+        "name": "2026-09-28",
+        "description": "— ![FIX](https://img.shields.io/badge/FIX-2ea44f?style=flat-square) 📚 **Real papers stop being reported as hallucinated citations** ([#445](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/445), [#447](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/447), ",
+        "tokenCost": 509
+      },
+      {
+        "name": "2026-09-16",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🧩 **ARIS is a Claude Code plugin now** ([#437](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/437), thanks [@white-drizzle](https://github.com/white-drizzle)). `claude plugin marketplace add wanshuiyin/Auto-clau",
+        "tokenCost": 300
+      },
+      {
+        "name": "2026-09-10",
+        "description": "— ![FIX](https://img.shields.io/badge/FIX-2ea44f?style=flat-square) 🔌 **codex-cli 0.154 removed `codex mcp-server` — re-register the `codex` MCP server.** Every ARIS reviewer call went through that entry point; on 0.154+ it now opens the interactive TUI and the MCP handshake fails. ARIS ships its o",
+        "tokenCost": 365
+      },
+      {
+        "name": "2026-09-07",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🧠 **Default reviewer is now `gpt-6-astra`.** Every reviewer call that pinned `gpt-5.6-sol` now pins `gpt-6-astra`; the two effort tiers (ultra for the seven deep audits, xhigh everywhere else) are unchanged, and so is the executor — w",
+        "tokenCost": 191
+      },
+      {
+        "name": "2026-09-06",
+        "description": "— ![FIX](https://img.shields.io/badge/FIX-2ea44f?style=flat-square) 🧹 **The installer stops dropping Copilot profiles into every project** ([#431](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/issues/431), thanks [@oblivion-1521](https://github.com/oblivion-1521)). Since 2026-08 ",
+        "tokenCost": 275
+      },
+      {
+        "name": "2026-09-03",
+        "description": "— ![FIX](https://img.shields.io/badge/FIX-2ea44f?style=flat-square) 📣 **Papers are launches, not progress reports** (rules adopted from [anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill) by [@Adkid-Zephyr](https://github.com/Adkid-Zephyr) — 🌟 it). The writ",
+        "tokenCost": 322
+      },
+      {
+        "name": "2026-08-26",
+        "description": "— ![FIX](https://img.shields.io/badge/FIX-2ea44f?style=flat-square) 🧯 **Two over-defense leftovers** ([#425](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/425)). `/research-review` — the one reviewer prompt that never got the scope-limits block — now carries it, and its brie",
+        "tokenCost": 275
+      },
+      {
+        "name": "2026-08-21",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🔌 **Optional HTTP reviewer fallback for when Codex MCP is unreachable** ([#413](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/413); by [@TheFlashForge](https://github.com/TheFlashForge)). Off by default; fires ",
+        "tokenCost": 205
+      },
+      {
+        "name": "2026-08-09",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🦆 **Copilot CLI defaults `/auto-review-loop` to its native rubber-duck reviewer** ([#360](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/360), closes [#258](https://github.com/wanshuiyin/Auto-claude-code-researc",
+        "tokenCost": 205
+      },
+      {
+        "name": "2026-08-05",
+        "description": "— ![FIX](https://img.shields.io/badge/FIX-2ea44f?style=flat-square) 🈶 **The research wiki handles non-ASCII** ([#386](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/386), [#387](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/387); reported by [@LIMMIL7]",
+        "tokenCost": 202
+      },
+      {
+        "name": "2026-08-04",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🖼️ **Upstream spotlight: [posterly](https://github.com/Chenruishuo/posterly) — the engine behind `/paper-poster-html` — shipped a major design upgrade** (MIT, by [@Chenruishuo](https://github.com/Chenruishuo); ~50 posters at this year",
+        "tokenCost": 176
+      },
+      {
+        "name": "2026-08-03",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🧭 **`/proof-orchestrator` — Workflow 7: proof campaigns with a memory** ([#381](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/381); by [@shenmuxing](https://github.com/shenmuxing), from their [EtaSkill](https:/",
+        "tokenCost": 204
+      },
+      {
+        "name": "2026-07-15",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🔗 **Double-blind citation field audit** ([#371](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/371)). New `/citation-crosscheck`: two agents work blind — one reads each cited entry from the local `.bib`, one re-",
+        "tokenCost": 220
+      },
+      {
+        "name": "2026-07-14",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🐞 **[`/web-debug-search`](skills/web-debug-search/SKILL.md)** (Issue [#211](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/issues/211)). Adds a focused debugging/discovery workflow for GitHub Issues and Discussions: ",
+        "tokenCost": 198
+      },
+      {
+        "name": "2026-07-12",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🛡️ **Your paper now gets the reviewer-side forensics treatment before you submit** ([#357](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/357)). New `/integrity-forensics` skill: a SHA-pinned thin launcher runs ",
+        "tokenCost": 373
+      },
+      {
+        "name": "2026-07-10",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🧠 **Reviewer default is now GPT-5.6-Sol; deep audits think at the new `ultra` level** ([#354](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/354)). codex-cli 0.144.1 added `max`/`ultra` reasoning above `xhigh`; ",
+        "tokenCost": 329
+      },
+      {
+        "name": "2026-07-03",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🧬 **Three small updates adapted from Anthropic's Claude Science skills** ([#339](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/339), [#340](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/",
+        "tokenCost": 309
+      },
+      {
+        "name": "2026-07-02",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🔁 **Ideas from Karpathy's LOOPS.md, brought into ARIS** ([#333](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/333)–[#337](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/337)). Reviewers n",
+        "tokenCost": 297
+      },
+      {
+        "name": "2026-06-20",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 📚 **Research wiki: all four node layers now have deterministic writers — fixes \"re-generated ideas not recorded\"** ([#305](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/305), [#306](https://github.com/wanshuiyi",
+        "tokenCost": 470
+      },
+      {
+        "name": "2026-06-19",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🛰 **Overnight loops can now notice when they die or get stuck** ([#300](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/300), [#301](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/301), [#3",
+        "tokenCost": 337
+      },
+      {
+        "name": "2026-06-07",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🖼️ **[`/paper-poster-html`](skills/paper-poster-html/SKILL.md) is now the default poster pipeline; the old LaTeX [`/paper-poster`](skills/paper-poster/SKILL.md) is retired.** It builds the poster as one HTML/CSS file at the venue's re",
+        "tokenCost": 285
+      },
+      {
+        "name": "2026-05-31",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🤝 **Two community tools worth a look.** [Claude Fleet](https://github.com/tianyilt/claude-fleet) ([@tianyilt](https://github.com/tianyilt)) is a local read-only dashboard for keeping track of many Claude Code / Codex windows at once. ",
+        "tokenCost": 237
+      },
+      {
+        "name": "2026-05-29",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) ⚙️ **ultracode-native convention layer — fan out for breadth on any runtime tier, keep the cross-model jury sacred**. Three new [`shared-references`](skills/shared-references/) docs decouple *breadth* from *verdict*: [`fan-out-pattern.",
+        "tokenCost": 423
+      },
+      {
+        "name": "2026-05-28",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 📝 **First blog shipped**: [A Survey on Continuous DLM (2026 H1, 6 papers)](https://wanshuiyin.github.io/ARIS-in-AI-Offer/blogs/continuous_dlm_representation_perspective.html) — long-form bilingual technical survey by Ruofeng Yang (SJT",
+        "tokenCost": 308
+      },
+      {
+        "name": "2026-05-26",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🌐 **HTML auto-emission activated at 8 workflow checkpoints**. `/idea-discovery`, `/auto-review-loop`, `/research-pipeline`, `/kill-argument`, `/proof-checker`, `/paper-claim-audit`, `/citation-audit`, `/rebuttal` now auto-render their",
+        "tokenCost": 242
+      },
+      {
+        "name": "2026-05-17",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🐙 **[GitHub Copilot CLI adaptation](docs/COPILOT_CLI_ADAPTATION.md)** — native `SKILL.md` + MCP support, no skill mirror needed. Installer (`install_aris_copilot.sh`) + smart-updater + 13-test suite. Community contribution by [@Earend",
+        "tokenCost": 256
+      },
+      {
+        "name": "2026-05-14",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🩹 **`/paper-plan` + `/paper-write` learn `GAP_REPORT.md` + `<!-- DATA_NEEDED -->` discipline** ([#217](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/issues/217)). When `— style-ref:` is set and the user's project ha",
+        "tokenCost": 354
+      },
+      {
+        "name": "2026-05-13",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🔍 **[`tools/verify_papers.py`](tools/verify_papers.py) + Pre-Search Verification Protocol — anti-hallucination filter for literature-facing skills**. New helper does 3-layer fallback verification (arXiv batch API up to 40 IDs/request ",
+        "tokenCost": 655
+      },
+      {
+        "name": "2026-05-06",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🎤 **[`/paper-talk`](skills/paper-talk/SKILL.md) workflow + [`/slides-polish`](skills/slides-polish/SKILL.md) skill — end-to-end conference talk pipeline**. `/paper-talk` orchestrates paper → slide outline → Beamer + PPTX → per-page po",
+        "tokenCost": 469
+      },
+      {
+        "name": "2026-05-05",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🔁 **`/resubmit-pipeline` — Workflow 5: text-only resubmit across venues** ([#208](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/208)). Port a polished paper from one venue to another under hard constraints (no ",
+        "tokenCost": 442
+      },
+      {
+        "name": "2026-05-04",
+        "description": "— ![FIX](https://img.shields.io/badge/FIX-orange?style=flat-square) 🪲 **`/research-wiki` and 8 caller skills now resolve helper via fallback chain** ([#204](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/204)). Bug: after `bash tools/install_aris.sh` the helper lives at `.ari",
+        "tokenCost": 328
+      },
+      {
+        "name": "2026-05-03",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🎨 **Opt-in `— style-ref: <source>` for writer-side skills** ([#202](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/202)). `/paper-{plan,write,writing,illustration,poster,slides}`, `/grant-proposal`, and `/auto-p",
+        "tokenCost": 488
+      },
+      {
+        "name": "2026-05-02",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🪨 **Community spotlight: [rosetta](https://github.com/SyntaxSmith/rosetta)** by [@SyntaxSmith](https://github.com/SyntaxSmith). Programmatic access to **ChatGPT Pro / `gpt-5.5-pro` / DeepResearch** from Node, via Chrome CDP Fetch inte",
+        "tokenCost": 250
+      },
+      {
+        "name": "2026-05-01",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🔍 **Gemini + OpenAlex literature sources for `/research-lit`** ([#175](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/175), community contribution by [@stdAri](https://github.com/stdAri)). Two opt-in sources: [`",
+        "tokenCost": 294
+      },
+      {
+        "name": "2026-04-30",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 📝 **`/rebuttal` per-reviewer thread mode + transferable patterns** ([SKILL.md](skills/rebuttal/SKILL.md)). Adds `VENUE_MODE` (`single_document` | `per_reviewer_thread`) for OpenReview-style venues, `reviewer_priority: pivotal` routing",
+        "tokenCost": 227
+      },
+      {
+        "name": "2026-04-24",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🎨 **[`/paper-illustration-image2`](skills/paper-illustration-image2/SKILL.md)** — Codex-native image generation as Phase 2b illustration backend ([#166](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/pull/166), commu",
+        "tokenCost": 299
+      },
+      {
+        "name": "2026-04-21",
+        "description": "— ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 📚 **Research Wiki ingest actually works now** ([`research_wiki.py`](tools/research_wiki.py), [`/research-wiki`](skills/research-wiki/SKILL.md)). Fixes user-reported bug where `/research-wiki init` left `papers/` empty forever (`ingest",
+        "tokenCost": 280
+      },
+      {
+        "name": "2026-04-20",
+        "description": "— 🩹 **Project install: flat layout + manifest tracking** — fixes a real bug where the previous nested install (`.claude/skills/aris/`) hid skills from Claude Code's slash-command discovery (CC only scans one directory level). Anyone who ran `install_aris.sh` before this date was silently affected. ",
+        "tokenCost": 384
+      },
+      {
+        "name": "2026-04-19",
+        "description": "— 🔗 **[`/overleaf-sync`](skills/overleaf-sync/SKILL.md)** — two-way bridge between local ARIS paper directory and an Overleaf project via the official **Overleaf Git bridge** (Premium). Lets collaborators keep editing in the Overleaf web UI while ARIS audit/edit pipelines (`/paper-claim-audit`, `/c",
+        "tokenCost": 296
+      },
+      {
+        "name": "2026-04-17",
+        "description": "— 🔀 **`/experiment-queue` integrated into Workflow 1.5 + research-pipeline** — `experiment-bridge` Phase 4 Deploy now auto-routes by milestone job count: ≤5 jobs → `/run-experiment`, ≥10 jobs or phase dependencies → `/experiment-queue` (with OOM retry, stale-screen cleanup, wave-transition gating, ",
+        "tokenCost": 213
+      },
+      {
+        "name": "2026-04-16",
+        "description": "— 🎨 **[`/figure-spec`](skills/figure-spec/SKILL.md)** — deterministic JSON→SVG renderer packaged as a first-class skill. Preferred default for architecture/workflow/pipeline/audit-cascade figures in papers. Shape-aware edge clipping (rect/circle/ellipse/diamond), self-loops, curved edges, multi-lin",
+        "tokenCost": 227
+      },
+      {
+        "name": "2026-04-15",
+        "description": "— 🛡️ **Paper Writing Pipeline Hardening** — 10 empirically-motivated patches from a real NeurIPS run. `REVIEWER_BIAS_GUARD=true`: every review round uses a fresh thread (codex-reply inflated 3→8/10). Reviewer Independence Protocol: no fix summaries to reviewer. Step 4.5 Restatement Regression Test:",
+        "tokenCost": 315
+      },
+      {
+        "name": "2026-04-14",
+        "description": "— 📋 **[`/paper-claim-audit`](skills/paper-claim-audit/SKILL.md)** — zero-context paper-to-evidence verification. Fresh reviewer with NO prior context compares every number in the paper against raw result files. Catches rounding inflation, best-seed cherry-pick, config mismatch, delta errors, scope ",
+        "tokenCost": 266
+      },
+      {
+        "name": "2026-04-13",
+        "description": "— 🧿 **[GPT-5.4 Pro via Oracle](skills/shared-references/reviewer-routing.md)** — `— reviewer: oracle-pro` on any skill for the strongest available reviewer. API mode (fast) or browser mode (free). Supported on: `/research-review`, `/auto-review-loop`, `/experiment-audit`, `/proof-checker`, `/rebutt",
+        "tokenCost": 186
+      },
+      {
+        "name": "2026-04-10",
+        "description": "— ⚡ **[Effort Levels](skills/shared-references/effort-contract.md)** — `— effort: lite | balanced | max | beast`. Controls work intensity across all skills: papers found, ideas generated, review rounds, writing depth. Codex reasoning stays `xhigh` always. `beast` = every knob to maximum for top-venu",
+        "tokenCost": 172
+      },
+      {
+        "name": "2026-04-08",
+        "description": "— 📚 **[`/research-wiki`](skills/research-wiki/SKILL.md)** — persistent research knowledge base inspired by [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Accumulates papers, ideas, experiments, and claims across the entire research lifecycle with typed rel",
+        "tokenCost": 221
+      },
+      {
+        "name": "2026-04-05",
+        "description": "— 🧬 **[`/meta-optimize`](skills/meta-optimize/SKILL.md)** — outer-loop harness optimization for ARIS. Passively logs skill invocations, tool calls, failures, and parameter overrides via [Claude Code hooks](templates/claude-hooks/meta_logging.json). Run `/meta-optimize` to analyze accumulated usage ",
+        "tokenCost": 198
+      },
+      {
+        "name": "2026-04-04",
+        "description": "— 🔧 **Codex Plugin deep integration** — `/codex:rescue` now auto-invoked when experiments fail (Workflow 1.5) or LaTeX won't compile (Workflow 3). GPT independently diagnoses the bug before Claude retries — two AI debuggers are better than one. Optional: `codex exec` powers nightmare review, `/code",
+        "tokenCost": 168
+      },
+      {
+        "name": "2026-04-03",
+        "description": "— ☁️ **[Modal serverless GPU](skills/serverless-modal/SKILL.md)** — no GPU? `gpu: modal` in CLAUDE.md, one command (`modal run launcher.py`), no SSH, no Docker, auto scale-to-zero. **$30/month free tier** — enough to try ARIS experiments without any hardware. `pip install modal && modal setup` and g",
+        "tokenCost": 168
+      },
+      {
+        "name": "2026-03-30",
+        "description": "— 🔥 **Auto-debug & exhaust-before-surrender** — experiment-bridge auto-diagnoses failures (OOM, import, CUDA, NaN) and retries up to 3×. Inspired by [PUA](https://github.com/tanweai/pua)",
+        "tokenCost": 114
+      },
+      {
+        "name": "2026-03-27",
+        "description": "— 📄 **IEEE venue support** (9 families). 🔎 **[Semantic Scholar](skills/semantic-scholar/SKILL.md)**. By [@ypd666](https://github.com/ypd666)",
+        "tokenCost": 101
+      },
+      {
+        "name": "2026-03-26",
+        "description": "— 📄 **Document-based input** — `RESEARCH_BRIEF.md` auto-detect",
+        "tokenCost": 78
+      },
+      {
+        "name": "2026-03-24",
+        "description": "— 📝 **[Workflow 4: `/rebuttal`](skills/rebuttal/SKILL.md)** — 7-phase pipeline, 3 safety gates",
+        "tokenCost": 88
+      },
+      {
+        "name": "2026-03-23",
+        "description": "— 🔧 `/training-check`, `/result-to-claim`, `/ablation-planner` integrated. 📦 `compact` mode. By [@JingxuanKang](https://github.com/JingxuanKang) & [@couragec](https://github.com/couragec)",
+        "tokenCost": 114
+      },
+      {
+        "name": "2026-03-22",
+        "description": "— 📋 **[Templates](templates/)** — input templates for every workflow. 📄 **7 venue templates** — CVPR, ACL, AAAI, ACM MM added. 🛡️ **Anti-hallucination fix** — Workflow 2 enforces DBLP → CrossRef → [VERIFY]. 🔗 **`base repo`** — clone a GitHub repo as base codebase (`— base repo: https://github.co",
+        "tokenCost": 150
+      },
+      {
+        "name": "2026-03-20",
+        "description": "— 🚀 **[Antigravity adaptation guide](docs/ANTIGRAVITY_ADAPTATION.md)** — use ARIS skills in [Google Antigravity](https://antigravity.google/) (agent-first IDE). Community contribution by [@PeppaPigw](https://github.com/PeppaPigw)",
+        "tokenCost": 126
+      },
+      {
+        "name": "2026-03-19",
+        "description": "— 🖼️ **[`paper-poster`](skills/paper-poster/SKILL.md)** — Conference poster. Community contribution by [@dengzhe-hou](https://github.com/dengzhe-hou)",
+        "tokenCost": 103
+      },
+      {
+        "name": "2026-03-18",
+        "description": "— 🎤 `paper-slides` + 🔁 Codex+Claude bridge + 🖱️ Cursor guide + 🤖 Codex CLI skills + 📝 `grant-proposal` + 🎨 `paper-illustration` (Gemini) + 📊 CitationClaw",
+        "tokenCost": 106
+      },
+      {
+        "name": "2026-03-17",
+        "description": "— 🔧 Git code sync + 🆓 ModelScope guide + parameter pass-through",
+        "tokenCost": 79
+      },
+      {
+        "name": "2026-03-16",
+        "description": "— 🔬 **[`research-refine`](skills/research-refine/SKILL.md)** + [`experiment-plan`](skills/experiment-plan/SKILL.md) — turn vague ideas into problem-anchored proposals with claim-driven experiment roadmaps. Now integrated into Workflow 1 (`/idea-discovery`). Community contribution by [@zjYao36](http",
+        "tokenCost": 153
+      },
+      {
+        "name": "2026-03-15",
+        "description": "— 🔀 **Bring your own model!** [Any OpenAI-compatible API](#alternative-model-combinations) now works as reviewer via [`llm-chat`](mcp-servers/llm-chat/) MCP server. GLM, MiniMax, Kimi, LongCat, DeepSeek all tested — **zero Claude or OpenAI API needed**",
+        "tokenCost": 133
+      },
+      {
+        "name": "2026-03-14",
+        "description": "— 📱 [Feishu/Lark integration](docs/integrations/FEISHU.md): three modes (off/push/interactive), mobile notifications for experiments, reviews, and checkpoints",
+        "tokenCost": 106
+      },
+      {
+        "name": "2026-03-13",
+        "description": "— 🛑 Human-in-the-loop: configurable `AUTO_PROCEED` checkpoints across all workflows. Full autopilot or step-by-step approval",
+        "tokenCost": 96
+      },
+      {
+        "name": "2026-03-12",
+        "description": "— 🔗 [Zotero](docs/integrations/ZOTERO.md) + [Obsidian](docs/integrations/OBSIDIAN.md) + local PDFs + arXiv/Scholar: multi-source literature search with cross-model novelty verification",
+        "tokenCost": 113
+      },
+      {
+        "name": "Parameter",
+        "description": "Default",
+        "tokenCost": 62
+      },
+      {
+        "name": "venue",
+        "description": "`ICML`",
+        "tokenCost": 62
+      },
+      {
+        "name": "false",
+        "description": "Stop after parsing + strategy (Phase 0-3). See what reviewers want before drafting",
+        "tokenCost": 84
+      },
+      {
+        "name": "balanced",
+        "description": "max",
+        "tokenCost": 61
+      },
+      {
+        "name": "AUTO_PROCEED",
+        "description": "`true`",
+        "tokenCost": 62
+      },
+      {
+        "name": "sources",
+        "description": "`all`",
+        "tokenCost": 62
+      },
+      {
+        "name": "DBLP_BIBTEX",
+        "description": "`true`",
+        "tokenCost": 62
+      },
+      {
+        "name": "true",
+        "description": "GPT-6-Astra xhigh reviews experiment code before GPU deployment. Set `false` to skip",
+        "tokenCost": 84
+      },
+      {
+        "name": "wandb",
+        "description": "`false`",
+        "tokenCost": 62
+      },
+      {
+        "name": "illustration",
+        "description": "`gemini`",
+        "tokenCost": 63
+      },
+      {
+        "name": "gpu",
+        "description": "`local`",
+        "tokenCost": 62
+      },
+      {
+        "name": "compact",
+        "description": "`false`",
+        "tokenCost": 62
+      },
+      {
+        "name": "effort",
+        "description": "`balanced`",
+        "tokenCost": 63
+      },
+      {
+        "name": "reviewer",
+        "description": "auto",
+        "tokenCost": 62
+      },
+      {
+        "name": "difficulty",
+        "description": "`medium`",
+        "tokenCost": 63
+      },
+      {
+        "name": "Round",
+        "description": "Score",
+        "tokenCost": 62
+      },
+      {
+        "name": "Initial",
+        "description": "5.0/10",
+        "tokenCost": 62
+      },
+      {
+        "name": "Paper",
+        "description": "AI-review signal",
+        "tokenCost": 65
+      },
+      {
+        "name": "Notes",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "General",
+        "description": "Turn a vague idea into a problem-anchored, implementation-oriented method proposal. Best inserted between `/idea-discovery` and `/auto-review-loop`",
+        "tokenCost": 102
+      },
+      {
+        "name": "No",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "Yes",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "Systems",
+        "description": "Paragraph-level blueprint for 10-12 page systems papers (OSDI/SOSP/ASPLOS/NSDI/EuroSys) — page allocation, writing patterns, self-check",
+        "tokenCost": 99
+      },
+      {
+        "name": "Reproducibility",
+        "description": "Records an agent run (Claude Code, Codex, OpenClaw, goose) and replays it offline, or forks it from any step onto a different model — so an overnight loop that went wrong can be re-examined without re-running it. Note: the trace stores the full request/response bytes, prompts and keys included — kee",
+        "tokenCost": 161
+      },
+      {
+        "name": "Education",
+        "description": "Convert research papers (PDF/LaTeX) into interactive six-module HTML courses with formula breakdowns, literature timelines, quizzes, and glossary tooltips — single bundled file, no server needed",
+        "tokenCost": 116
+      },
+      {
+        "name": "Level",
+        "description": "What changes",
+        "tokenCost": 64
+      },
+      {
+        "name": "hard",
+        "description": "+ Reviewer Memory (GPT tracks suspicions across rounds) + Debate Protocol (Claude rebuts, GPT rules)",
+        "tokenCost": 89
+      },
+      {
+        "name": "nightmare",
+        "description": "+ GPT reads repo directly via `codex exec` (Claude can't filter what it sees) + adversarial verification",
+        "tokenCost": 90
+      },
+      {
+        "name": "Baseline",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "When",
+        "description": "What happens",
+        "tokenCost": 64
+      },
+      {
+        "name": "Entity",
+        "description": "What it stores",
+        "tokenCost": 64
+      },
+      {
+        "name": "Component",
+        "description": "Example",
+        "tokenCost": 62
+      },
+      {
+        "name": "Skill",
+        "description": "Workflow",
+        "tokenCost": 63
+      },
+      {
+        "name": "Option",
+        "description": "Saves",
+        "tokenCost": 62
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/nukeop/nuclear",
+    "name": "nuclear",
+    "description": "Streaming music player that finds free music for you",
+    "repoUrl": "https://github.com/nukeop/nuclear",
+    "homepageUrl": "https://nuclearplayer.com",
+    "packageRegistry": "npm",
+    "packageName": "nuclear",
+    "installCommand": "npx -y nuclear",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"nuclear\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"nuclear\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 18914,
+    "forks": 1357,
+    "openIssues": 7,
+    "lastPushedAt": "2026-11-10T01:41:34Z",
+    "tokenCostEstimate": 454,
+    "official": false,
+    "tools": [
+      {
+        "name": "Favorites",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "Playlists",
+        "description": "Playlist",
+        "tokenCost": 63
+      },
+      {
+        "name": "Preferences",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "Platform",
+        "description": "Formats",
+        "tokenCost": 62
+      },
+      {
+        "name": "Windows",
+        "description": "`.exe` installer, `.msi`",
+        "tokenCost": 67
+      },
+      {
+        "name": "macOS",
+        "description": "`.dmg` (Apple Silicon and Intel)",
+        "tokenCost": 70
+      },
+      {
+        "name": "Linux",
+        "description": "`.AppImage`, `.deb`, `.rpm`, `.flatpak`",
+        "tokenCost": 72
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/xerj-org/xerj",
+    "name": "xerj",
+    "description": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+    "repoUrl": "https://github.com/xerj-org/xerj",
+    "homepageUrl": "https://xerj.org",
+    "packageRegistry": "none",
+    "packageName": "xerj",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"xerj\": {\n      \"command\": \"xerj\",\n      \"args\": []\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 18734,
+    "forks": 1375,
+    "openIssues": 170,
+    "lastPushedAt": "2026-11-10T12:31:01Z",
+    "tokenCostEstimate": 1902,
+    "official": false,
+    "tools": [
+      {
+        "name": "cost",
+        "description": "solved",
+        "tokenCost": 62
+      },
+      {
+        "name": "XERJ",
+        "description": "9,982",
+        "tokenCost": 62
+      },
+      {
+        "name": "Client",
+        "description": "Config file",
+        "tokenCost": 64
+      },
+      {
+        "name": "Note",
+        "description": "Tested",
+        "tokenCost": 62
+      },
+      {
+        "name": "OpenCode",
+        "description": "`opencode.json` in the project, or `~/.config/opencode/opencode.json`",
+        "tokenCost": 80
+      },
+      {
+        "name": "tested",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "mcpServers",
+        "description": "`--` before the command is recommended; `xerj mcp` also registers without it",
+        "tokenCost": 82
+      },
+      {
+        "name": "Cursor",
+        "description": "`.cursor/mcp.json` in the project, or `~/.cursor/mcp.json`",
+        "tokenCost": 77
+      },
+      {
+        "name": "untested",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "servers",
+        "description": "needs `\"type\": \"stdio\"`; the portable `.mcp.json` uses `mcpServers`",
+        "tokenCost": 80
+      },
+      {
+        "name": "Windsurf",
+        "description": "`%APPDATA%\\devin\\mcp_config.json`, `~/.config/devin/mcp_config.json`",
+        "tokenCost": 80
+      },
+      {
+        "name": "Cline",
+        "description": "`~/.cline/data/settings/cline_mcp_settings.json` (CLI); the IDE opens it from MCP Servers > Configure",
+        "tokenCost": 89
+      },
+      {
+        "name": "mcp",
+        "description": "one command array, like OpenCode",
+        "tokenCost": 70
+      },
+      {
+        "name": "Continue",
+        "description": "`~/.continue/config.yaml`, or any file in `.continue/mcpServers/`",
+        "tokenCost": 79
+      },
+      {
+        "name": "context_servers",
+        "description": "the key is not `mcpServers`",
+        "tokenCost": 68
+      },
+      {
+        "name": "Junie",
+        "description": "`.junie/mcp/mcp.json` in the project, `~/.junie/mcp/mcp.json` user",
+        "tokenCost": 79
+      },
+      {
+        "name": "extensions",
+        "description": "`cmd`, not `command`, and YAML",
+        "tokenCost": 69
+      },
+      {
+        "name": "Kiro",
+        "description": "`.kiro/settings/mcp.json` in the workspace, `~/.kiro/settings/mcp.json` user",
+        "tokenCost": 82
+      },
+      {
+        "name": "OpenClaw",
+        "description": "`~/.openclaw/openclaw.json` (JSON5)",
+        "tokenCost": 70
+      },
+      {
+        "name": "xerj_search",
+        "description": "keyword search over an index, from plain words (`query`) or an ES query-DSL clause (`query_dsl`)",
+        "tokenCost": 88
+      },
+      {
+        "name": "xerj_semantic_search",
+        "description": "recall by meaning over a `semantic_text` field, the query embedded server-side (default embedder is lexical feature-hashing, not neural, unless the node runs `--embed-mode neural`)",
+        "tokenCost": 112
+      },
+      {
+        "name": "xerj_vector_search",
+        "description": "kNN over a `dense_vector` field",
+        "tokenCost": 69
+      },
+      {
+        "name": "xerj_hybrid_search",
+        "description": "RRF or linear fusion of sub-queries",
+        "tokenCost": 70
+      },
+      {
+        "name": "xerj_plan",
+        "description": "a plain-words filter in, validated query DSL out (`POST /_ask`; deterministic and rule-based, not an LLM)",
+        "tokenCost": 90
+      },
+      {
+        "name": "xerj_sources",
+        "description": "list, inspect, connect or delete live database sources on the node (`/_xerj/sources`: Postgres snapshot, then logical replication)",
+        "tokenCost": 98
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/microsoft/mcp-for-beginners",
+    "name": "mcp-for-beginners",
+    "description": "This open-source curriculum introduces the fundamentals of Model Context Protocol (MCP) through real-world, cross-language examples in .NET, Java, TypeScript, JavaScript, Rust and Python. Designed for developers, it focuses on practical techniques for building modular, scalable, and secure AI workflows from session setup to service orchestration.",
+    "repoUrl": "https://github.com/microsoft/mcp-for-beginners",
+    "packageRegistry": "none",
+    "packageName": "mcp-for-beginners",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"for-beginners\": {\n      \"command\": \"mcp-for-beginners\",\n      \"args\": []\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 17633,
+    "forks": 5683,
+    "openIssues": 25,
+    "lastPushedAt": "2026-11-02T03:13:47Z",
+    "tokenCostEstimate": 2092,
+    "official": false,
+    "tools": [
+      {
+        "name": "Module",
+        "description": "Topic",
+        "tokenCost": 62
+      },
+      {
+        "name": "Link",
+        "description": "",
+        "tokenCost": 60
+      },
+      {
+        "name": "00",
+        "description": "Introduction to MCP",
+        "tokenCost": 66
+      },
+      {
+        "name": "01",
+        "description": "Core Concepts Explained",
+        "tokenCost": 67
+      },
+      {
+        "name": "02",
+        "description": "Security in MCP",
+        "tokenCost": 65
+      },
+      {
+        "name": "03",
+        "description": "Getting Started with MCP",
+        "tokenCost": 67
+      },
+      {
+        "name": "Testing",
+        "description": "Test your MCP server implementation",
+        "tokenCost": 70
+      },
+      {
+        "name": "Deployment",
+        "description": "Deploy MCP servers to production",
+        "tokenCost": 70
+      },
+      {
+        "name": "Sampling",
+        "description": "Use sampling to collaborate with the client",
+        "tokenCost": 73
+      },
+      {
+        "name": "04",
+        "description": "Practical Implementation",
+        "tokenCost": 67
+      },
+      {
+        "name": "Pagination",
+        "description": "Handle large result sets with cursor-based pagination",
+        "tokenCost": 76
+      },
+      {
+        "name": "05",
+        "description": "Advanced Topics in MCP",
+        "tokenCost": 67
+      },
+      {
+        "name": "Multi-modality",
+        "description": "Working with multiple modalities",
+        "tokenCost": 70
+      },
+      {
+        "name": "Routing",
+        "description": "MCP routing strategies",
+        "tokenCost": 67
+      },
+      {
+        "name": "Scaling",
+        "description": "Scale MCP implementations",
+        "tokenCost": 68
+      },
+      {
+        "name": "Security",
+        "description": "Advanced security considerations",
+        "tokenCost": 70
+      },
+      {
+        "name": "06",
+        "description": "Community Contributions",
+        "tokenCost": 67
+      },
+      {
+        "name": "07",
+        "description": "Insights from Early Adoption",
+        "tokenCost": 68
+      },
+      {
+        "name": "08",
+        "description": "Best Practices for MCP",
+        "tokenCost": 67
+      },
+      {
+        "name": "09",
+        "description": "MCP Case Studies",
+        "tokenCost": 65
+      },
+      {
+        "name": "10",
+        "description": "Hands-on Workshop",
+        "tokenCost": 65
+      },
+      {
+        "name": "11",
+        "description": "MCP Server Database Integration",
+        "tokenCost": 69
+      },
+      {
+        "name": "Introduction",
+        "description": "Overview of MCP with database integration and retail analytics use case",
+        "tokenCost": 81
+      },
+      {
+        "name": "Monitoring",
+        "description": "Application Insights, logging, performance monitoring",
+        "tokenCost": 76
+      },
+      {
+        "name": "Tooling",
+        "description": "MCP usage in Copilot App",
+        "tokenCost": 67
+      },
+      {
+        "name": "Language",
+        "description": "Description",
+        "tokenCost": 64
+      },
+      {
+        "name": "Java",
+        "description": "MCP Calculator",
+        "tokenCost": 64
+      },
+      {
+        "name": "JavaScript",
+        "description": "MCP Demo",
+        "tokenCost": 63
+      },
+      {
+        "name": "Python",
+        "description": "MCP Server",
+        "tokenCost": 63
+      },
+      {
+        "name": "TypeScript",
+        "description": "MCP Example",
+        "tokenCost": 64
+      },
+      {
+        "name": "Rust",
+        "description": "MCP Example",
+        "tokenCost": 64
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/xpzouying/xiaohongshu-mcp",
+    "name": "xiaohongshu-mcp",
+    "description": "MCP for xiaohongshu.com",
+    "repoUrl": "https://github.com/xpzouying/xiaohongshu-mcp",
+    "homepageUrl": "https://www.haha.ai/xiaohongshu-mcp",
+    "packageRegistry": "none",
+    "packageName": "xiaohongshu-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"xiaohongshu-mcp\": {\n      \"command\": \"xiaohongshu-mcp\",\n      \"args\": []\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 17057,
+    "forks": 2508,
+    "openIssues": 114,
+    "lastPushedAt": "2026-11-09T04:35:53Z",
+    "tokenCostEstimate": 2117,
+    "official": false,
+    "tools": [
+      {
+        "name": "url",
+        "description": "MCP 服务地址",
+        "tokenCost": 63
+      },
+      {
+        "name": "type",
+        "description": "使用 `streamableHttp` 类型以获得更好的性能",
+        "tokenCost": 69
+      },
+      {
+        "name": "autoApprove",
+        "description": "可配置自动批准的工具列表（留空表示手动批准）",
+        "tokenCost": 67
+      },
+      {
+        "name": "disabled",
+        "description": "设置为 `false` 启用此 MCP 服务",
+        "tokenCost": 67
+      },
+      {
+        "name": "check_login_status",
+        "description": "检查小红书登录状态（无参数）",
+        "tokenCost": 64
+      },
+      {
+        "name": "get_login_qrcode",
+        "description": "获取登录二维码，返回 Base64 图片和超时时间（无参数）",
+        "tokenCost": 69
+      },
+      {
+        "name": "delete_cookies",
+        "description": "删除 cookies 文件，重置登录状态，删除后需要重新登录（无参数）",
+        "tokenCost": 70
+      },
+      {
+        "name": "publish_content",
+        "description": "发布图文内容到小红书（必需：title, content, images）",
+        "tokenCost": 71
+      },
+      {
+        "name": "publish_with_video",
+        "description": "发布视频内容到小红书（必需：title, content, video）",
+        "tokenCost": 71
+      },
+      {
+        "name": "list_feeds",
+        "description": "获取小红书首页推荐列表（无参数）",
+        "tokenCost": 65
+      },
+      {
+        "name": "search_feeds",
+        "description": "搜索小红书内容（必需：keyword）",
+        "tokenCost": 66
+      },
+      {
+        "name": "get_feed_detail",
+        "description": "获取帖子详情，包括互动数据和评论（必需：feed_id, xsec_token）",
+        "tokenCost": 72
+      },
+      {
+        "name": "post_comment_to_feed",
+        "description": "发表评论到小红书帖子（必需：feed_id, xsec_token, content）",
+        "tokenCost": 73
+      },
+      {
+        "name": "reply_comment_in_feed",
+        "description": "回复笔记下的指定评论（必需：feed_id, xsec_token, content，以及 comment_id 或 user_id 至少一个）",
+        "tokenCost": 81
+      },
+      {
+        "name": "like_feed",
+        "description": "点赞/取消点赞（必需：feed_id, xsec_token）",
+        "tokenCost": 69
+      },
+      {
+        "name": "favorite_feed",
+        "description": "收藏/取消收藏（必需：feed_id, xsec_token）",
+        "tokenCost": 69
+      },
+      {
+        "name": "user_profile",
+        "description": "获取用户个人主页信息（必需：user_id, xsec_token）",
+        "tokenCost": 70
+      },
+      {
+        "name": "normal",
+        "description": "`fast`，仅当 load_all_comments=true 时生效\n- `post_comment_to_feed` - 发表评论到小红书帖子（必需：feed_id, xsec_token, content）\n- `reply_comment_in_feed` - 回复笔记下的指定评论（必需：feed_id, xsec_token, content，以及 comment_id 或 user_id 至少一个）\n- `like_feed` - 点赞/取消点赞（必需：feed_id, xsec_token）\n  - `unlike`: 是否取消点赞（可选），true 为取消点赞，默认为点赞\n-",
+        "tokenCost": 941
+      }
+    ]
+  },
+  {
+    "canonicalKey": "github.com/triggerdotdev/trigger.dev",
+    "name": "trigger.dev",
+    "description": "Trigger.dev – build and deploy durable AI agents and workflows",
+    "repoUrl": "https://github.com/triggerdotdev/trigger.dev",
+    "homepageUrl": "https://trigger.dev/changelog",
+    "packageRegistry": "npm",
+    "packageName": "trigger.dev",
+    "installCommand": "npx -y trigger.dev",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"trigger-dev\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"trigger.dev\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 16738,
+    "forks": 1524,
+    "openIssues": 262,
+    "lastPushedAt": "2026-11-03T11:54:09Z",
+    "tokenCostEstimate": 85,
+    "official": false,
+    "tools": [
+      {
+        "name": "Human-in-the-loop",
+        "description": "Programmatically pause your tasks until a human can approve, reject or give feedback.",
+        "tokenCost": 85
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/agent-device",
+    "name": "agent-device",
+    "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.",
+    "repoUrl": "git+https://github.com/callstack/agent-device.git",
+    "homepageUrl": "https://agent-device.dev/",
+    "packageRegistry": "npm",
+    "packageName": "agent-device",
+    "installCommand": "npx -y agent-device",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"agent-device\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"agent-device\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-02T16:30:59.659Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "agent_device_tool",
+        "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.",
+        "tokenCost": 113
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/rea-agents",
+    "name": "rea-agents",
+    "description": "Reverse engineer anything from your terminal or agent with one CLI and MCP server.",
+    "repoUrl": "git+https://github.com/morluto/rea.git",
+    "homepageUrl": "https://github.com/morluto/rea#readme",
+    "packageRegistry": "npm",
+    "packageName": "rea-agents",
+    "installCommand": "npx -y rea-agents",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"rea-agents\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"rea-agents\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-25T09:07:31.585Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "rea_agents_tool",
+        "description": "Reverse engineer anything from your terminal or agent with one CLI and MCP server.",
+        "tokenCost": 84
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/yahoo-finance2",
+    "name": "yahoo-finance2",
+    "description": "JS API for Yahoo Finance",
+    "repoUrl": "git+https://github.com/gadicc/yahoo-finance2.git",
+    "homepageUrl": "https://github.com/gadicc/yahoo-finance2#readme",
+    "packageRegistry": "npm",
+    "packageName": "yahoo-finance2",
+    "installCommand": "npx -y yahoo-finance2",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"yahoo-finance2\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"yahoo-finance2\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-08T13:05:08.873Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "yahoo_finance2_tool",
+        "description": "JS API for Yahoo Finance",
+        "tokenCost": 67
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@mcp-b/transports",
+    "name": "@mcp-b/transports",
+    "description": "Browser transport implementations for Model Context Protocol (MCP) - postMessage, Chrome extension messaging, and iframe communication for AI agents and LLMs",
+    "repoUrl": "git+https://github.com/WebMCP-org/npm-packages.git",
+    "homepageUrl": "https://docs.mcp-b.ai/packages/transports/reference",
+    "packageRegistry": "npm",
+    "packageName": "@mcp-b/transports",
+    "installCommand": "npx -y @mcp-b/transports",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-mcp-b-transports\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@mcp-b/transports\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T04:29:54.378Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_mcp_b_transports_tool",
+        "description": "Browser transport implementations for Model Context Protocol (MCP) - postMessage, Chrome extension messaging, and iframe communication for AI agents and LLMs",
+        "tokenCost": 105
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@zereight/mcp-gitlab",
+    "name": "@zereight/mcp-gitlab",
+    "description": "GitLab MCP server for projects, merge requests, issues, pipelines, wiki, releases, and more",
+    "repoUrl": "git+https://github.com/zereight/gitlab-mcp.git",
+    "homepageUrl": "https://zereight.github.io/gitlab-mcp/",
+    "packageRegistry": "npm",
+    "packageName": "@zereight/mcp-gitlab",
+    "installCommand": "npx -y @zereight/mcp-gitlab",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-zereight-mcp-gitlab\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@zereight/mcp-gitlab\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-05T13:31:25.237Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_zereight_mcp_gitlab_tool",
+        "description": "GitLab MCP server for projects, merge requests, issues, pipelines, wiki, releases, and more",
+        "tokenCost": 86
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@mcp-b/webmcp-ts-sdk",
+    "name": "@mcp-b/webmcp-ts-sdk",
+    "description": "WebMCP browser adapter extending the upstream API with MCP capabilities",
+    "repoUrl": "git+https://github.com/WebMCP-org/npm-packages.git",
+    "homepageUrl": "https://docs.mcp-b.ai/packages/webmcp-ts-sdk/reference",
+    "packageRegistry": "npm",
+    "packageName": "@mcp-b/webmcp-ts-sdk",
+    "installCommand": "npx -y @mcp-b/webmcp-ts-sdk",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-mcp-b-webmcp-ts-sdk\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@mcp-b/webmcp-ts-sdk\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T04:30:09.729Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_mcp_b_webmcp_ts_sdk_tool",
+        "description": "WebMCP browser adapter extending the upstream API with MCP capabilities",
+        "tokenCost": 81
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/kordoc",
+    "name": "kordoc",
+    "description": "Parse Korean documents (HWP3-5, HWPX, HWPML, PDF, XLS(X), DOCX) to Markdown — CLI + MCP server with lossless patch/roundtrip, form-filler, document diff, print & layout-preserving SVG renderer",
+    "repoUrl": "git+https://github.com/chrisryugj/kordoc.git",
+    "homepageUrl": "https://github.com/chrisryugj/kordoc#readme",
+    "packageRegistry": "npm",
+    "packageName": "kordoc",
+    "installCommand": "npx -y kordoc",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"kordoc\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"kordoc\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T11:07:44.352Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "kordoc_tool",
+        "description": "Parse Korean documents (HWP3-5, HWPX, HWPML, PDF, XLS(X), DOCX) to Markdown — CLI + MCP server with lossless patch/roundtrip, form-filler, document diff, print & layout-preserving SVG renderer",
+        "tokenCost": 115
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@currents/mcp",
+    "name": "@currents/mcp",
+    "description": "Currents MCP server",
+    "repoUrl": "git+https://github.com/currents-dev/currents-mcp.git",
+    "homepageUrl": "https://currents.dev",
+    "packageRegistry": "npm",
+    "packageName": "@currents/mcp",
+    "installCommand": "npx -y @currents/mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-currents-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@currents/mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-14T18:31:14.957Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_currents_mcp_tool",
+        "description": "Currents MCP server",
+        "tokenCost": 66
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@yawlabs/ctxlint",
+    "name": "@yawlabs/ctxlint",
+    "description": "Linter for AI agent context files and MCP configs: CLAUDE.md, AGENTS.md, .cursorrules, .mcp.json - catches broken paths, wrong commands, leaked secrets",
+    "repoUrl": "git+https://github.com/YawLabs/ctxlint.git",
+    "homepageUrl": "https://yaw.sh/mcp-servers/ctxlint/",
+    "packageRegistry": "npm",
+    "packageName": "@yawlabs/ctxlint",
+    "installCommand": "npx -y @yawlabs/ctxlint",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-yawlabs-ctxlint\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@yawlabs/ctxlint\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-31T02:49:29.057Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_yawlabs_ctxlint_tool",
+        "description": "Linter for AI agent context files and MCP configs: CLAUDE.md, AGENTS.md, .cursorrules, .mcp.json - catches broken paths, wrong commands, leaked secrets",
+        "tokenCost": 104
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@nanonets/graft",
+    "name": "@nanonets/graft",
+    "description": "Build a repo's context graph as a folder of linked markdown files: a local, regenerable cache that every query keeps in sync with your code.",
+    "repoUrl": "git+https://github.com/trailhq/Trail-Code.git",
+    "homepageUrl": "https://github.com/trailhq/Trail-Code#readme",
+    "packageRegistry": "npm",
+    "packageName": "@nanonets/graft",
+    "installCommand": "npx -y @nanonets/graft",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-nanonets-graft\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@nanonets/graft\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-06T11:54:11.476Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_nanonets_graft_tool",
+        "description": "Build a repo's context graph as a folder of linked markdown files: a local, regenerable cache that every query keeps in sync with your code.",
+        "tokenCost": 100
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@serdnaley/metabase-mcp",
+    "name": "@serdnaley/metabase-mcp",
+    "description": "Headless MCP server for Metabase: API-key auth (no OAuth), stdio or HTTP, 178 tools with toolsets, works on every Metabase tier",
+    "repoUrl": "git+https://github.com/Serdnaley/metabase-mcp.git",
+    "homepageUrl": "https://serdnaley.github.io/metabase-mcp/",
+    "packageRegistry": "npm",
+    "packageName": "@serdnaley/metabase-mcp",
+    "installCommand": "npx -y @serdnaley/metabase-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-serdnaley-metabase-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@serdnaley/metabase-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-03T09:56:06.977Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_serdnaley_metabase_mcp_tool",
+        "description": "Headless MCP server for Metabase: API-key auth (no OAuth), stdio or HTTP, 178 tools with toolsets, works on every Metabase tier",
+        "tokenCost": 97
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@imgly/codesign-mcp",
+    "name": "@imgly/codesign-mcp",
+    "description": "A real design engine for your AI agent: generate designs, print-ready PDFs and videos with audio, over MCP.",
+    "repoUrl": "git+https://github.com/imgly/imgly-codesign.git",
+    "homepageUrl": "https://codesign.co",
+    "packageRegistry": "npm",
+    "packageName": "@imgly/codesign-mcp",
+    "installCommand": "npx -y @imgly/codesign-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-imgly-codesign-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@imgly/codesign-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-04T15:46:37.487Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_imgly_codesign_mcp_tool",
+        "description": "A real design engine for your AI agent: generate designs, print-ready PDFs and videos with audio, over MCP.",
+        "tokenCost": 91
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@next-ai-drawio/mcp-server",
+    "name": "@next-ai-drawio/mcp-server",
+    "description": "draw.io MCP server for Claude Code, Cursor, Codex and VS Code: the AI draws on a live browser canvas you can also edit by hand, with versions and undo",
+    "repoUrl": "git+https://github.com/DayuanJiang/next-ai-draw-io.git",
+    "homepageUrl": "https://github.com/DayuanJiang/next-ai-draw-io/tree/main/packages/mcp-server#readme",
+    "packageRegistry": "npm",
+    "packageName": "@next-ai-drawio/mcp-server",
+    "installCommand": "npx -y @next-ai-drawio/mcp-server",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-next-ai-drawio-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@next-ai-drawio/mcp-server\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-07T07:17:49.056Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_next_ai_drawio_mcp_server_tool",
+        "description": "draw.io MCP server for Claude Code, Cursor, Codex and VS Code: the AI draws on a live browser canvas you can also edit by hand, with versions and undo",
+        "tokenCost": 103
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@cargo-ai/cli",
+    "name": "@cargo-ai/cli",
+    "description": "Cargo, the go-to-market platform, from your terminal or coding agent: find and verify work emails, enrich companies and contacts, score leads and sync them to your CRM (HubSpot, Salesforce) across 130+ integrations, run plays and workflows, and serve it a",
+    "repoUrl": "git+https://github.com/getcargohq/cargo.git",
+    "homepageUrl": "https://getcargo.ai",
+    "packageRegistry": "npm",
+    "packageName": "@cargo-ai/cli",
+    "installCommand": "npx -y @cargo-ai/cli",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-cargo-ai-cli\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@cargo-ai/cli\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-09T23:59:11.681Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_cargo_ai_cli_tool",
+        "description": "Cargo, the go-to-market platform, from your terminal or coding agent: find and verify work emails, enrich companies and contacts, score leads and sync them to your CRM (HubSpot, Salesforce) across 130+ integrations, run plays and workflows, and serve it a",
+        "tokenCost": 133
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@mcp-b/react-webmcp",
+    "name": "@mcp-b/react-webmcp",
+    "description": "React hooks for Model Context Protocol (MCP) - expose React components as AI tools for Claude, ChatGPT, Cursor, and Copilot",
+    "repoUrl": "git+https://github.com/WebMCP-org/npm-packages.git",
+    "homepageUrl": "https://docs.mcp-b.ai/packages/react-webmcp/reference",
+    "packageRegistry": "npm",
+    "packageName": "@mcp-b/react-webmcp",
+    "installCommand": "npx -y @mcp-b/react-webmcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-mcp-b-react-webmcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@mcp-b/react-webmcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T04:31:15.858Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_mcp_b_react_webmcp_tool",
+        "description": "React hooks for Model Context Protocol (MCP) - expose React components as AI tools for Claude, ChatGPT, Cursor, and Copilot",
+        "tokenCost": 96
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@bitbonsai/mcpvault",
+    "name": "@bitbonsai/mcpvault",
+    "description": "Universal AI bridge for Obsidian vaults - connect any MCP-compatible assistant",
+    "repoUrl": "git+https://github.com/bitbonsai/mcpvault.git",
+    "homepageUrl": "https://mcpvault.org",
+    "packageRegistry": "npm",
+    "packageName": "@bitbonsai/mcpvault",
+    "installCommand": "npx -y @bitbonsai/mcpvault",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-bitbonsai-mcpvault\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@bitbonsai/mcpvault\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-31T23:34:45.348Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_bitbonsai_mcpvault_tool",
+        "description": "Universal AI bridge for Obsidian vaults - connect any MCP-compatible assistant",
+        "tokenCost": 83
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@postman/postman-mcp-server",
+    "name": "@postman/postman-mcp-server",
+    "description": "Postman MCP Server — connect AI agents (Claude Code, Cursor, VS Code Copilot, Gemini CLI) to your Postman collections, specifications, and environments via Model Context Protocol (MCP)",
+    "repoUrl": "git+https://github.com/postmanlabs/postman-mcp-server.git",
+    "homepageUrl": "https://www.postman.com/product/mcp-server/",
+    "packageRegistry": "npm",
+    "packageName": "@postman/postman-mcp-server",
+    "installCommand": "npx -y @postman/postman-mcp-server",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-postman-postman-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@postman/postman-mcp-server\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-29T17:27:16.109Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_postman_postman_mcp_server_tool",
+        "description": "Postman MCP Server — connect AI agents (Claude Code, Cursor, VS Code Copilot, Gemini CLI) to your Postman collections, specifications, and environments via Model Context Protocol (MCP)",
+        "tokenCost": 113
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@microsoft/workiq",
+    "name": "@microsoft/workiq",
+    "description": "MCP server for Microsoft 365 Copilot",
+    "repoUrl": "git+https://github.com/microsoft/work-iq.git",
+    "homepageUrl": "https://github.com/microsoft/work-iq#readme",
+    "packageRegistry": "npm",
+    "packageName": "@microsoft/workiq",
+    "installCommand": "npx -y @microsoft/workiq",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-microsoft-workiq\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@microsoft/workiq\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-09-24T22:12:48.551Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_microsoft_workiq_tool",
+        "description": "MCP server for Microsoft 365 Copilot",
+        "tokenCost": 71
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@frontmcp/sdk",
+    "name": "@frontmcp/sdk",
+    "description": "TypeScript framework for building MCP servers: tools, resources and prompts as decorated classes, with transports, sessions, auth and dependency injection",
+    "repoUrl": "git+https://github.com/agentfront/frontmcp.git",
+    "homepageUrl": "https://frontmcp.dev",
+    "packageRegistry": "npm",
+    "packageName": "@frontmcp/sdk",
+    "installCommand": "npx -y @frontmcp/sdk",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-frontmcp-sdk\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@frontmcp/sdk\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-09T19:59:58.917Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_frontmcp_sdk_tool",
+        "description": "TypeScript framework for building MCP servers: tools, resources and prompts as decorated classes, with transports, sessions, auth and dependency injection",
+        "tokenCost": 104
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/comfyui-mcp",
+    "name": "comfyui-mcp",
+    "description": "Local-first, agent-native control plane for ComfyUI — MCP server + autonomous sidebar agent that drives your live graph in natural language on ANY LLM: Claude/ChatGPT/Gemini on your subscription (no API key), free local models via Ollama (fully offline), ",
+    "repoUrl": "git+https://github.com/artokun/comfyui-mcp.git",
+    "homepageUrl": "https://comfyui-mcp.artokun.io/docs",
+    "packageRegistry": "npm",
+    "packageName": "comfyui-mcp",
+    "installCommand": "npx -y comfyui-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"comfyui-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"comfyui-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-14T15:42:14.743Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "comfyui_mcp_tool",
+        "description": "Local-first, agent-native control plane for ComfyUI — MCP server + autonomous sidebar agent that drives your live graph in natural language on ANY LLM: Claude/ChatGPT/Gemini on your subscription (no API key), free local models via Ollama (fully offline), ",
+        "tokenCost": 133
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@cyanheads/mcp-ts-core",
+    "name": "@cyanheads/mcp-ts-core",
+    "description": "Agent-native TypeScript framework for building MCP servers.",
+    "repoUrl": "git+https://github.com/cyanheads/mcp-ts-core.git",
+    "homepageUrl": "https://github.com/cyanheads/mcp-ts-core#readme",
+    "packageRegistry": "npm",
+    "packageName": "@cyanheads/mcp-ts-core",
+    "installCommand": "npx -y @cyanheads/mcp-ts-core",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-cyanheads-mcp-ts-core\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@cyanheads/mcp-ts-core\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-08T11:59:34.571Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_cyanheads_mcp_ts_core_tool",
+        "description": "Agent-native TypeScript framework for building MCP servers.",
+        "tokenCost": 77
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@benborla29/mcp-server-mysql",
+    "name": "@benborla29/mcp-server-mysql",
+    "description": "MCP server for interacting with MySQL databases with write operations support",
+    "repoUrl": "git+https://github.com/benborla/mcp-server-mysql.git",
+    "homepageUrl": "https://github.com/benborla/mcp-server-mysql",
+    "packageRegistry": "npm",
+    "packageName": "@benborla29/mcp-server-mysql",
+    "installCommand": "npx -y @benborla29/mcp-server-mysql",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-benborla29-mcp-server-mysql\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@benborla29/mcp-server-mysql\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-06-19T04:18:10.644Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_benborla29_mcp_server_mysql_tool",
+        "description": "MCP server for interacting with MySQL databases with write operations support",
+        "tokenCost": 82
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/12306-mcp",
+    "name": "12306-mcp",
+    "description": "This is a 12306 ticket search server based on the Model Context Protocol (MCP). ",
+    "repoUrl": "https://www.npmjs.com/package/12306-mcp",
+    "homepageUrl": "https://www.npmjs.com/package/12306-mcp",
+    "packageRegistry": "npm",
+    "packageName": "12306-mcp",
+    "installCommand": "npx -y 12306-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"12306-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"12306-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-07-30T14:24:37.839Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "12306_mcp_tool",
+        "description": "This is a 12306 ticket search server based on the Model Context Protocol (MCP). ",
+        "tokenCost": 83
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@aashari/mcp-server-atlassian-jira",
+    "name": "@aashari/mcp-server-atlassian-jira",
+    "description": "Node.js/TypeScript MCP server for Atlassian Jira. Equips AI systems (LLMs) with tools to list/get projects, search/get issues (using JQL/ID), and view dev info (commits, PRs). Connects AI capabilities directly into Jira project management and issue tracki",
+    "repoUrl": "git+https://github.com/aashari/mcp-server-atlassian-jira.git",
+    "homepageUrl": "https://github.com/aashari/mcp-server-atlassian-jira#readme",
+    "packageRegistry": "npm",
+    "packageName": "@aashari/mcp-server-atlassian-jira",
+    "installCommand": "npx -y @aashari/mcp-server-atlassian-jira",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-aashari-mcp-server-atlassian-jira\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@aashari/mcp-server-atlassian-jira\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2025-12-03T06:43:40.876Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_aashari_mcp_server_atlassian_jira_tool",
+        "description": "Node.js/TypeScript MCP server for Atlassian Jira. Equips AI systems (LLMs) with tools to list/get projects, search/get issues (using JQL/ID), and view dev info (commits, PRs). Connects AI capabilities directly into Jira project management and issue tracki",
+        "tokenCost": 133
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@hypequery/mcp",
+    "name": "@hypequery/mcp",
+    "description": "ClickHouse MCP server for Claude Code, Cursor, Codex and AI agents: governed datasets and metrics as tools, never raw SQL.",
+    "repoUrl": "git+https://github.com/hypequery/hypequery.git",
+    "homepageUrl": "https://hypequery.com",
+    "packageRegistry": "npm",
+    "packageName": "@hypequery/mcp",
+    "installCommand": "npx -y @hypequery/mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-hypequery-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@hypequery/mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-09T21:05:53.294Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_hypequery_mcp_tool",
+        "description": "ClickHouse MCP server for Claude Code, Cursor, Codex and AI agents: governed datasets and metrics as tools, never raw SQL.",
+        "tokenCost": 95
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/gdharness",
+    "name": "gdharness",
+    "description": "A harness for driving a Godot 4 project from an agent: editor addons, a runtime bridge into the running game, an MCP server in front of them, and a CLI that installs and diagnoses the Godot side.",
+    "repoUrl": "git+https://github.com/Aureliolo/gdharness.git",
+    "homepageUrl": "https://github.com/Aureliolo/gdharness#readme",
+    "packageRegistry": "npm",
+    "packageName": "gdharness",
+    "installCommand": "npx -y gdharness",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"gdharness\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"gdharness\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T06:10:10.226Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "gdharness_tool",
+        "description": "A harness for driving a Godot 4 project from an agent: editor addons, a runtime bridge into the running game, an MCP server in front of them, and a CLI that installs and diagnoses the Godot side.",
+        "tokenCost": 116
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/aiwg",
+    "name": "aiwg",
+    "description": "Reusable project context and specialist workflows for the AI tools you already use. AIWG places agents, skills, commands, and rules in provider-readable locations, with optional utilities for artifact memory, workflow orchestration, recovery, and discover",
+    "repoUrl": "git+https://github.com/jmagly/aiwg.git",
+    "homepageUrl": "https://aiwg.io",
+    "packageRegistry": "npm",
+    "packageName": "aiwg",
+    "installCommand": "npx -y aiwg",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"aiwg\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"aiwg\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T05:42:33.810Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "aiwg_tool",
+        "description": "Reusable project context and specialist workflows for the AI tools you already use. AIWG places agents, skills, commands, and rules in provider-readable locations, with optional utilities for artifact memory, workflow orchestration, recovery, and discover",
+        "tokenCost": 133
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@claude-flow/mcp",
+    "name": "@claude-flow/mcp",
+    "description": "Standalone MCP (Model Context Protocol) server - stdio/http/websocket transports, connection pooling, tool registry",
+    "repoUrl": "git+https://github.com/ruvnet/ruflo.git",
+    "homepageUrl": "https://ruv.io",
+    "packageRegistry": "npm",
+    "packageName": "@claude-flow/mcp",
+    "installCommand": "npx -y @claude-flow/mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-claude-flow-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@claude-flow/mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-09T08:35:57.258Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_claude_flow_mcp_tool",
+        "description": "Standalone MCP (Model Context Protocol) server - stdio/http/websocket transports, connection pooling, tool registry",
+        "tokenCost": 93
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/semiotic",
+    "name": "semiotic",
+    "description": "Verified generative visualization for React and agents, with deterministic chart validation, repair, rendering evidence, and MCP.",
+    "repoUrl": "git+https://github.com/nteract/semiotic.git",
+    "homepageUrl": "https://github.com/nteract/semiotic#readme",
+    "packageRegistry": "npm",
+    "packageName": "semiotic",
+    "installCommand": "npx -y semiotic",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"semiotic\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"semiotic\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-29T18:18:17.065Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "semiotic_tool",
+        "description": "Verified generative visualization for React and agents, with deterministic chart validation, repair, rendering evidence, and MCP.",
+        "tokenCost": 97
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@bilig/headless",
+    "name": "@bilig/headless",
+    "description": "Lower-level WorkPaper formula runtime for Node services with JSON persistence and verified formula readback.",
+    "repoUrl": "git+https://github.com/proompteng/bilig.git",
+    "homepageUrl": "https://proompteng.github.io/bilig/try-bilig-headless-in-node.html",
+    "packageRegistry": "npm",
+    "packageName": "@bilig/headless",
+    "installCommand": "npx -y @bilig/headless",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-bilig-headless\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@bilig/headless\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-06-29T00:15:57.393Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_bilig_headless_tool",
+        "description": "Lower-level WorkPaper formula runtime for Node services with JSON persistence and verified formula readback.",
+        "tokenCost": 91
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/brightspace-mcp-server",
+    "name": "brightspace-mcp-server",
+    "description": "MCP server for Brightspace (D2L). Check grades, due dates, assignments, announcements, syllabus, rosters and more via Claude, ChatGPT, Cursor, Windsurf, or any MCP client.",
+    "repoUrl": "git+https://github.com/RohanMuppa/brightspace-mcp-server.git",
+    "homepageUrl": "https://github.com/RohanMuppa/brightspace-mcp-server",
+    "packageRegistry": "npm",
+    "packageName": "brightspace-mcp-server",
+    "installCommand": "npx -y brightspace-mcp-server",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"brightspace-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"brightspace-mcp-server\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T04:30:01.926Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "brightspace_mcp_server_tool",
+        "description": "MCP server for Brightspace (D2L). Check grades, due dates, assignments, announcements, syllabus, rosters and more via Claude, ChatGPT, Cursor, Windsurf, or any MCP client.",
+        "tokenCost": 109
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@trailhq/trail-code",
+    "name": "@trailhq/trail-code",
+    "description": "Your team's shared memory for coding agents: a code map on your machine, and the learnings, decisions and skills your whole team shares. Formerly graft.",
+    "repoUrl": "git+https://github.com/trailhq/Trail-Code.git",
+    "homepageUrl": "https://github.com/trailhq/Trail-Code#readme",
+    "packageRegistry": "npm",
+    "packageName": "@trailhq/trail-code",
+    "installCommand": "npx -y @trailhq/trail-code",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-trailhq-trail-code\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@trailhq/trail-code\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-06T11:55:37.383Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_trailhq_trail_code_tool",
+        "description": "Your team's shared memory for coding agents: a code map on your machine, and the learnings, decisions and skills your whole team shares. Formerly graft.",
+        "tokenCost": 104
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@ironbee-ai/cli",
+    "name": "@ironbee-ai/cli",
+    "description": "The CLI for IronBee — Verification and Intelligence Layer for Agentic Development",
+    "repoUrl": "git+https://github.com/ironbee-ai/ironbee-cli.git",
+    "homepageUrl": "https://github.com/ironbee-ai/ironbee-cli#readme",
+    "packageRegistry": "npm",
+    "packageName": "@ironbee-ai/cli",
+    "installCommand": "npx -y @ironbee-ai/cli",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-ironbee-ai-cli\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@ironbee-ai/cli\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-09T11:23:23.683Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_ironbee_ai_cli_tool",
+        "description": "The CLI for IronBee — Verification and Intelligence Layer for Agentic Development",
+        "tokenCost": 84
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@ironbee-ai/devtools",
+    "name": "@ironbee-ai/devtools",
+    "description": "MCP Server and CLI for IronBee DevTools",
+    "repoUrl": "git+https://github.com/ironbee-ai/ironbee-devtools.git",
+    "homepageUrl": "https://github.com/ironbee-ai/ironbee-devtools",
+    "packageRegistry": "npm",
+    "packageName": "@ironbee-ai/devtools",
+    "installCommand": "npx -y @ironbee-ai/devtools",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-ironbee-ai-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@ironbee-ai/devtools\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-06T23:56:07.126Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_ironbee_ai_devtools_tool",
+        "description": "MCP Server and CLI for IronBee DevTools",
+        "tokenCost": 72
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/dsh-mcp-connector",
+    "name": "dsh-mcp-connector",
+    "description": "MCP Connector for DeepSeek Harness: a data marketplace connecting enterprise, financial, legal, patent and research data. Manage authorization, search tools and troubleshoot MCP connections. Supports OAuth, API keys and HTTP/stdio.",
+    "repoUrl": "git+https://github.com/duhu2000/dsh-mcp-connector.git",
+    "homepageUrl": "https://github.com/duhu2000/dsh-mcp-connector#readme",
+    "packageRegistry": "npm",
+    "packageName": "dsh-mcp-connector",
+    "installCommand": "npx -y dsh-mcp-connector",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"dsh-mcp-connector\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"dsh-mcp-connector\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T12:10:28.687Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "dsh_mcp_connector_tool",
+        "description": "MCP Connector for DeepSeek Harness: a data marketplace connecting enterprise, financial, legal, patent and research data. Manage authorization, search tools and troubleshoot MCP connections. Supports OAuth, API keys and HTTP/stdio.",
+        "tokenCost": 126
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@aashari/mcp-server-atlassian-bitbucket",
+    "name": "@aashari/mcp-server-atlassian-bitbucket",
+    "description": "Node.js/TypeScript MCP server for Atlassian Bitbucket. Enables AI systems (LLMs) to interact with workspaces, repositories, and pull requests via tools (list, get, comment, search). Connects AI directly to version control workflows through the standard MC",
+    "repoUrl": "git+https://github.com/aashari/mcp-server-atlassian-bitbucket.git",
+    "homepageUrl": "https://github.com/aashari/mcp-server-atlassian-bitbucket#readme",
+    "packageRegistry": "npm",
+    "packageName": "@aashari/mcp-server-atlassian-bitbucket",
+    "installCommand": "npx -y @aashari/mcp-server-atlassian-bitbucket",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-aashari-mcp-server-atlassian-bitbucket\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@aashari/mcp-server-atlassian-bitbucket\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-02-17T08:38:50.868Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_aashari_mcp_server_atlassian_bitbucket_tool",
+        "description": "Node.js/TypeScript MCP server for Atlassian Bitbucket. Enables AI systems (LLMs) to interact with workspaces, repositories, and pull requests via tools (list, get, comment, search). Connects AI directly to version control workflows through the standard MC",
+        "tokenCost": 133
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/leadsradar-agent",
+    "name": "leadsradar-agent",
+    "description": "探栗（LeadsRadar）AI 助手接入包——让豆包工作 / WorkBuddy / Codex / Claude 直接管住你的小红书·抖音获客雷达，全程本机流转",
+    "repoUrl": "https://www.npmjs.com/package/leadsradar-agent",
+    "homepageUrl": "https://www.npmjs.com/package/leadsradar-agent",
+    "packageRegistry": "npm",
+    "packageName": "leadsradar-agent",
+    "installCommand": "npx -y leadsradar-agent",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"leadsradar-agent\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"leadsradar-agent\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-04T01:08:02.001Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "leadsradar_agent_tool",
+        "description": "探栗（LeadsRadar）AI 助手接入包——让豆包工作 / WorkBuddy / Codex / Claude 直接管住你的小红书·抖音获客雷达，全程本机流转",
+        "tokenCost": 84
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/ffmpeg-skill",
+    "name": "ffmpeg-skill",
+    "description": "Agent Skill that gives coding agents (Claude Code, Cursor, Codex) a local video editor: 42 FFmpeg tools with a machine-readable contract, contract-derived MCP server, FFmpeg capability detection, probe-first / verify-last workflow. Cut, join, silence remo",
+    "repoUrl": "git+https://github.com/kajisho5/ffmpeg-skill.git",
+    "homepageUrl": "https://github.com/kajisho5/ffmpeg-skill#readme",
+    "packageRegistry": "npm",
+    "packageName": "ffmpeg-skill",
+    "installCommand": "npx -y ffmpeg-skill",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"ffmpeg-skill\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"ffmpeg-skill\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-07T13:25:59.103Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "ffmpeg_skill_tool",
+        "description": "Agent Skill that gives coding agents (Claude Code, Cursor, Codex) a local video editor: 42 FFmpeg tools with a machine-readable contract, contract-derived MCP server, FFmpeg capability detection, probe-first / verify-last workflow. Cut, join, silence remo",
+        "tokenCost": 133
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@procedures/mcp-server",
+    "name": "@procedures/mcp-server",
+    "description": "Model Context Protocol server transport: serve typed procedures as MCP tools to Claude and other MCP clients, with streaming progress, list_changed and an expose policy.",
+    "repoUrl": "git+https://github.com/mark1russell7/client.git",
+    "homepageUrl": "https://mark1russell7.github.io/client/",
+    "packageRegistry": "npm",
+    "packageName": "@procedures/mcp-server",
+    "installCommand": "npx -y @procedures/mcp-server",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-procedures-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@procedures/mcp-server\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-09T19:50:25.119Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_procedures_mcp_server_tool",
+        "description": "Model Context Protocol server transport: serve typed procedures as MCP tools to Claude and other MCP clients, with streaming progress, list_changed and an expose policy.",
+        "tokenCost": 109
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/hermoso",
+    "name": "hermoso",
+    "description": "AI marketing agent and AI ad generator, run from your own AI agent. 1182 tools. No markup on models on Starter and up. Publishing, scheduling, ad campaign management, comments, DMs and analytics cost no credits on any plan; Free includes 10 posts a month ",
+    "repoUrl": "git+https://github.com/hermoso-ai/hermoso.git",
+    "homepageUrl": "https://hermoso.ai",
+    "packageRegistry": "npm",
+    "packageName": "hermoso",
+    "installCommand": "npx -y hermoso",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"hermoso\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"hermoso\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-07T20:05:42.707Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "hermoso_tool",
+        "description": "AI marketing agent and AI ad generator, run from your own AI agent. 1182 tools. No markup on models on Starter and up. Publishing, scheduling, ad campaign management, comments, DMs and analytics cost no credits on any plan; Free includes 10 posts a month ",
+        "tokenCost": 133
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/obsidian-mcp-server",
+    "name": "obsidian-mcp-server",
+    "description": "Read, write, search, and surgically edit Obsidian vault notes, tags, and frontmatter via MCP. STDIO or Streamable HTTP.",
+    "repoUrl": "git+https://github.com/cyanheads/obsidian-mcp-server.git",
+    "homepageUrl": "https://github.com/cyanheads/obsidian-mcp-server#readme",
+    "packageRegistry": "npm",
+    "packageName": "obsidian-mcp-server",
+    "installCommand": "npx -y obsidian-mcp-server",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"obsidian-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"obsidian-mcp-server\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-31T04:19:37.010Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "obsidian_mcp_server_tool",
+        "description": "Read, write, search, and surgically edit Obsidian vault notes, tags, and frontmatter via MCP. STDIO or Streamable HTTP.",
+        "tokenCost": 94
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@aashari/mcp-server-atlassian-confluence",
+    "name": "@aashari/mcp-server-atlassian-confluence",
+    "description": "Node.js/TypeScript MCP server for Atlassian Confluence. Provides tools enabling AI systems (LLMs) to list/get spaces & pages (content formatted as Markdown) and search via CQL. Connects AI seamlessly to Confluence knowledge bases using the standard MCP in",
+    "repoUrl": "git+https://github.com/aashari/mcp-server-atlassian-confluence.git",
+    "homepageUrl": "https://github.com/aashari/mcp-server-atlassian-confluence#readme",
+    "packageRegistry": "npm",
+    "packageName": "@aashari/mcp-server-atlassian-confluence",
+    "installCommand": "npx -y @aashari/mcp-server-atlassian-confluence",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-aashari-mcp-server-atlassian-confluence\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@aashari/mcp-server-atlassian-confluence\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2025-12-03T06:43:41.304Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_aashari_mcp_server_atlassian_confluence_tool",
+        "description": "Node.js/TypeScript MCP server for Atlassian Confluence. Provides tools enabling AI systems (LLMs) to list/get spaces & pages (content formatted as Markdown) and search via CQL. Connects AI seamlessly to Confluence knowledge bases using the standard MCP in",
+        "tokenCost": 133
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/npm-deprecated-check",
+    "name": "npm-deprecated-check",
+    "description": "Check for deprecated packages",
+    "repoUrl": "git+https://github.com/KID-joker/npm-deprecated-check.git",
+    "homepageUrl": "https://github.com/KID-joker/npm-deprecated-check#readme",
+    "packageRegistry": "npm",
+    "packageName": "npm-deprecated-check",
+    "installCommand": "npx -y npm-deprecated-check",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"npm-deprecated-check\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"npm-deprecated-check\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-05-27T01:20:11.500Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "npm_deprecated_check_tool",
+        "description": "Check for deprecated packages",
+        "tokenCost": 69
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/premiere-pro-mcp",
+    "name": "premiere-pro-mcp",
+    "description": "MCP server for Adobe Premiere Pro with 447 core AI video editing tools, a guarded After Effects MOGRT studio, and a capability-aware UXP bridge for supported Premiere workflows.",
+    "repoUrl": "git+https://github.com/leancoderkavy/premiere-pro-mcp.git",
+    "homepageUrl": "https://premiere-pro-mcp.com/",
+    "packageRegistry": "npm",
+    "packageName": "premiere-pro-mcp",
+    "installCommand": "npx -y premiere-pro-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"premiere-pro-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"premiere-pro-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-08T05:31:25.247Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "premiere_pro_mcp_tool",
+        "description": "MCP server for Adobe Premiere Pro with 447 core AI video editing tools, a guarded After Effects MOGRT studio, and a capability-aware UXP bridge for supported Premiere workflows.",
+        "tokenCost": 111
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/aiterm-mcp",
+    "name": "aiterm-mcp",
+    "description": "Persistent terminal MCP with one harness-based launcher for Claude Code, Codex CLI, Grok CLI, Cursor Agent CLI, and Antigravity CLI, plus durable PTYs for SSH, containers, and REPLs.",
+    "repoUrl": "git+https://github.com/kitepon/aiterm-mcp.git",
+    "homepageUrl": "https://github.com/kitepon/aiterm-mcp#readme",
+    "packageRegistry": "npm",
+    "packageName": "aiterm-mcp",
+    "installCommand": "npx -y aiterm-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"aiterm-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"aiterm-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-10T12:10:54.645Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "aiterm_mcp_tool",
+        "description": "Persistent terminal MCP with one harness-based launcher for Claude Code, Codex CLI, Grok CLI, Cursor Agent CLI, and Antigravity CLI, plus durable PTYs for SSH, containers, and REPLs.",
+        "tokenCost": 112
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@cyanheads/pubmed-mcp-server",
+    "name": "@cyanheads/pubmed-mcp-server",
+    "description": "Search PubMed/Europe PMC, fetch articles and full text (PMC/EPMC/Unpaywall), citations, MeSH terms via MCP. STDIO or Streamable HTTP.",
+    "repoUrl": "git+https://github.com/cyanheads/pubmed-mcp-server.git",
+    "homepageUrl": "https://github.com/cyanheads/pubmed-mcp-server#readme",
+    "packageRegistry": "npm",
+    "packageName": "@cyanheads/pubmed-mcp-server",
+    "installCommand": "npx -y @cyanheads/pubmed-mcp-server",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-cyanheads-pubmed-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@cyanheads/pubmed-mcp-server\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-03T08:04:00.029Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_cyanheads_pubmed_mcp_server_tool",
+        "description": "Search PubMed/Europe PMC, fetch articles and full text (PMC/EPMC/Unpaywall), citations, MeSH terms via MCP. STDIO or Streamable HTTP.",
+        "tokenCost": 98
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@structured-world/gitlab-mcp",
+    "name": "@structured-world/gitlab-mcp",
+    "description": "Advanced GitLab MCP server",
+    "repoUrl": "git+https://github.com/structured-world/gitlab-mcp.git",
+    "homepageUrl": "https://github.com/structured-world/gitlab-mcp#readme",
+    "packageRegistry": "npm",
+    "packageName": "@structured-world/gitlab-mcp",
+    "installCommand": "npx -y @structured-world/gitlab-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-structured-world-gitlab-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@structured-world/gitlab-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-09T20:35:01.328Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_structured_world_gitlab_mcp_tool",
+        "description": "Advanced GitLab MCP server",
+        "tokenCost": 68
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/agentic-payments",
+    "name": "agentic-payments",
+    "description": "Payment authorization for AI agents: Ed25519 spending mandates, multi-agent consensus, RFC 9421 signed payment requests, and an MCP server.",
+    "repoUrl": "git+https://github.com/agentic-catalog/agentic-payments.git",
+    "homepageUrl": "https://ruv.io",
+    "packageRegistry": "npm",
+    "packageName": "agentic-payments",
+    "installCommand": "npx -y agentic-payments",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"agentic-payments\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"agentic-payments\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-09T02:54:10.526Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "agentic_payments_tool",
+        "description": "Payment authorization for AI agents: Ed25519 spending mandates, multi-agent consensus, RFC 9421 signed payment requests, and an MCP server.",
+        "tokenCost": 100
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/korean-law-mcp",
+    "name": "korean-law-mcp",
+    "description": "법제처 42개 API → 9개 MCP 도구. 법령·판례·조례·조약 + 다단계 리서치(legal_research, 8 task) + 정밀분석(legal_analysis: 인용검증·판례생사·행위시법·영향그래프) + 시점 비교(time_travel) + 상황별 5단계 안내(action_plan) + 국세청 해석례(nts)",
+    "repoUrl": "git+https://github.com/chrisryugj/korean-law-mcp.git",
+    "homepageUrl": "https://github.com/chrisryugj/korean-law-mcp#readme",
+    "packageRegistry": "npm",
+    "packageName": "korean-law-mcp",
+    "installCommand": "npx -y korean-law-mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"korean-law-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"korean-law-mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-11-03T12:15:48.853Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "korean_law_mcp_tool",
+        "description": "법제처 42개 API → 9개 MCP 도구. 법령·판례·조례·조약 + 다단계 리서치(legal_research, 8 task) + 정밀분석(legal_analysis: 인용검증·판례생사·행위시법·영향그래프) + 시점 비교(time_travel) + 상황별 5단계 안내(action_plan) + 국세청 해석례(nts)",
+        "tokenCost": 111
+      }
+    ]
+  },
+  {
+    "canonicalKey": "pkg:npm/@rigour-labs/mcp",
+    "name": "@rigour-labs/mcp",
+    "description": "Rigour's MCP server: lets coding agents review their change, check for an existing helper before writing a new one, and recall the team's lessons. Works with Claude Code, Cursor and other MCP clients.",
+    "repoUrl": "git+https://github.com/rigour-labs/rigour.git",
+    "homepageUrl": "https://rigour.run",
+    "packageRegistry": "npm",
+    "packageName": "@rigour-labs/mcp",
+    "installCommand": "npx -y @rigour-labs/mcp",
+    "clientConfig": "{\n  \"mcpServers\": {\n    \"-rigour-labs-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@rigour-labs/mcp\"\n      ]\n    }\n  }\n}",
+    "transport": "stdio",
+    "stars": 1000,
+    "forks": 0,
+    "openIssues": 0,
+    "lastPushedAt": "2026-10-19T11:25:04.757Z",
+    "tokenCostEstimate": 180,
+    "official": false,
+    "tools": [
+      {
+        "name": "_rigour_labs_mcp_tool",
+        "description": "Rigour's MCP server: lets coding agents review their change, check for an existing helper before writing a new one, and recall the team's lessons. Works with Claude Code, Cursor and other MCP clients.",
+        "tokenCost": 118
+      }
+    ]
+  }
+]
