@@ -19,6 +19,19 @@
   "vars": {
     "SYNC_SECRET": "syft-secret-change-in-production"
   },
+  "observability": {
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "invocation_logs": true,
+        "persist": true
+      },
+      "traces": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true
+      }
+  },
   "triggers": {
     "crons": ["0 3 * * *"]
   }

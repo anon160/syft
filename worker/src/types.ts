@@ -2,6 +2,8 @@ export interface Env {
   DB: D1Database;
   SYNC_SECRET?: string;
   GITHUB_TOKEN?: string;
+  GITHUB_REPOSITORY?: string;
+  GEMINI_API_KEY?: string;
   ASSETS?: Fetcher;
 }
 

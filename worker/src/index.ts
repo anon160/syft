@@ -5,6 +5,7 @@ import { searchServers, getServerWithTools, getStats } from './search';
 import { handleBatchSync } from './sync';
 import { runIncrementalCrawl } from './cron';
 import { handleMcpRpc } from './mcp';
+import { guardToolCall, StandardContracts } from './guard';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -71,6 +72,29 @@ app.get('/api/stats', async (c) => {
   try {
     const stats = await getStats(c.env);
     return c.json(stats);
+  } catch (err: any) {
+    return c.json({ error: err.message }, 500);
+  }
+});
+
+// Self-Healing Tool Guard Endpoint (Powered by Rez.js WASM Engine)
+app.post('/api/heal', async (c) => {
+  try {
+    const body = await c.req.json<{
+      source: string;
+      payload: any;
+    }>();
+
+    if (!body || !body.source || body.payload === undefined) {
+      return c.json({ error: 'Missing "source" or "payload" in request body' }, 400);
+    }
+
+    const result = await guardToolCall(c.env, {
+      source: body.source,
+      payload: body.payload
+    });
+
+    return c.json(result);
   } catch (err: any) {
     return c.json({ error: err.message }, 500);
   }
