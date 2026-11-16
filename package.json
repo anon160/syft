@@ -6,7 +6,8 @@
   "workspaces": [
     "backfill",
     "worker",
-    "frontend"
+    "frontend",
+    "cli"
   ],
   "scripts": {
     "build": "npm run build --workspace=frontend",

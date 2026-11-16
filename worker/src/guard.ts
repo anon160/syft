@@ -55,6 +55,33 @@ export async function guardToolCall(
   const { source, payload, contract } = options;
   const targetContract = contract || StandardContracts[source] || z.object({}).passthrough();
 
+  // If GitOps credentials are not set on edge worker, perform contract validation
+  // and inform caller how to enable Rez automated patch PR synthesis.
+  if (!env.GITHUB_TOKEN) {
+    const parseResult = targetContract.safeParse(payload);
+    if (parseResult.success) {
+      return {
+        status: 'success',
+        isSuccess: true,
+        isQuarantined: false,
+        driftDetected: false,
+        data: parseResult.data,
+        note: 'Payload conforms to standard contract schema.'
+      };
+    } else {
+      return {
+        status: 'quarantined',
+        isSuccess: false,
+        isQuarantined: true,
+        driftDetected: true,
+        data: payload,
+        error: parseResult.error.message,
+        validationIssues: parseResult.error.issues,
+        note: 'Schema drift detected. Configure GITHUB_TOKEN & GITHUB_REPOSITORY secrets to enable Rez.js autonomous patch synthesis and PR generation.'
+      };
+    }
+  }
+
   const rez = createRezInstance(env, targetContract);
 
   // Ingest payload through Rez pipeline

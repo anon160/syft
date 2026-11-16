@@ -6,6 +6,8 @@ import { handleBatchSync } from './sync';
 import { runIncrementalCrawl } from './cron';
 import { handleMcpRpc } from './mcp';
 import { guardToolCall, StandardContracts } from './guard';
+import { probeRemoteEndpoint, probeWellKnown } from './prober';
+import { scanContentForThreats } from './security';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -94,6 +96,72 @@ app.post('/api/heal', async (c) => {
       payload: body.payload
     });
 
+    return c.json(result);
+  } catch (err: any) {
+    return c.json({ error: err.message }, 500);
+  }
+});
+
+// Remote MCP Endpoint & .well-known Prober Endpoint
+app.post('/api/probe', async (c) => {
+  try {
+    const body = await c.req.json<{ url: string; mode?: 'protocol' | 'well-known' }>();
+    if (!body || !body.url) {
+      return c.json({ error: 'Missing "url" in request body' }, 400);
+    }
+
+    const targetUrl = body.url.trim();
+
+    // Check if target is self-referential to this worker (handles Cloudflare loopback prevention)
+    try {
+      const currentHost = new URL(c.req.url).hostname;
+      const targetHost = new URL(targetUrl.startsWith('http') ? targetUrl : `https://${targetUrl}`).hostname;
+      if (targetHost === currentHost) {
+        const initRes = await handleMcpRpc(c.env, { jsonrpc: '2.0', id: 1, method: 'initialize' });
+        const toolsRes = await handleMcpRpc(c.env, { jsonrpc: '2.0', id: 2, method: 'tools/list' });
+        return c.json({
+          url: targetUrl,
+          status: 'ok',
+          handshakeMs: 1,
+          listToolsMs: 1,
+          serverInfo: initRes.result?.serverInfo,
+          toolsCount: toolsRes.result?.tools?.length || 0,
+          tools: (toolsRes.result?.tools || []).map((t: any) => ({
+            name: t.name,
+            description: t.description,
+            tokenCost: 65,
+            inputSchema: t.inputSchema
+          }))
+        });
+      }
+    } catch {
+      // Continue to standard probing
+    }
+
+    if (body.mode === 'well-known' || !targetUrl.includes('/mcp')) {
+      const wellKnownResult = await probeWellKnown(targetUrl);
+      if (wellKnownResult) {
+        return c.json(wellKnownResult);
+      }
+    }
+
+    // Default to protocol probing
+    const probeResult = await probeRemoteEndpoint(targetUrl);
+    return c.json(probeResult);
+  } catch (err: any) {
+    return c.json({ error: err.message }, 500);
+  }
+});
+
+// Security & Anti-Prompt-Injection Scanner Endpoint
+app.post('/api/security/scan', async (c) => {
+  try {
+    const body = await c.req.json<{ text: string }>();
+    if (!body || typeof body.text !== 'string') {
+      return c.json({ error: 'Missing "text" string in request body' }, 400);
+    }
+
+    const result = scanContentForThreats(body.text);
     return c.json(result);
   } catch (err: any) {
     return c.json({ error: err.message }, 500);

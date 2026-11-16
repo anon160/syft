@@ -1,0 +1,26 @@
+{
+  "name": "syft-cli",
+  "version": "1.0.0",
+  "description": "Zero-friction CLI for discovering and auto-installing MCP servers into Claude Desktop and Cursor",
+  "type": "module",
+  "bin": {
+    "syft": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "syft",
+    "claude",
+    "cursor",
+    "model-context-protocol"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "typescript": "^5.7.2"
+  }
+}

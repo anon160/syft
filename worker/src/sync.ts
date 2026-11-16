@@ -1,4 +1,5 @@
 import { Env, IngestServerPayload } from './types';
+import { scanContentForThreats } from './security';
 
 export async function handleBatchSync(
   env: Env,
@@ -25,6 +26,16 @@ export async function handleBatchSync(
       }
 
       const id = s.id || crypto.randomUUID();
+
+      // Security & Anti-Prompt-Injection Scanner
+      const securityScan = scanContentForThreats(s.description);
+      const isSafe = securityScan.isSafe;
+      const cleanDescription = securityScan.sanitizedText;
+      const finalStatus = !isSafe ? 'flagged' : (s.status || 'active');
+
+      if (!isSafe) {
+        errors.push(`Flagged malicious/injection content for ${s.canonical_key}: ${securityScan.flags.join(', ')}`);
+      }
 
       // Upsert server statement
       const upsertServerStmt = env.DB.prepare(`
@@ -62,7 +73,7 @@ export async function handleBatchSync(
         id,
         s.canonical_key,
         s.name,
-        s.description || null,
+        cleanDescription || null,
         s.repo_url || null,
         s.homepage_url || null,
         s.package_registry || 'none',
@@ -76,7 +87,7 @@ export async function handleBatchSync(
         s.open_issues || 0,
         s.last_pushed_at || null,
         s.token_cost_estimate || 0,
-        s.status || 'active',
+        finalStatus,
         s.official ? 1 : 0
       );
 
