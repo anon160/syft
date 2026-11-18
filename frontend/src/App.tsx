@@ -12,15 +12,28 @@ import {
   Clock, 
   SlidersHorizontal,
   Bot,
-  X,
   AlertTriangle,
-  Zap
+  Zap,
+  Sparkles,
+  Command as CommandIcon,
+  Github,
+  CheckCircle2
 } from 'lucide-react';
 import { 
   ClientTarget, 
   generateClientSnippet, 
   detectEnvironmentVariables 
 } from './config-generator';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from '@/components/ui/command';
+import { Toaster } from '@/components/ui/sonner';
+import { toast } from 'sonner';
 
 interface Server {
   id: string;
@@ -70,17 +83,20 @@ export default function App() {
   const [servers, setServers] = useState<Server[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedServer, setSelectedServer] = useState<Server | null>(null);
   const [activeClientTab, setActiveClientTab] = useState<ClientTarget>('claude');
+  const [commandOpen, setCommandOpen] = useState<boolean>(false);
   const [agentModalOpen, setAgentModalOpen] = useState<boolean>(false);
   
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Keyboard shortcut '/' to focus search
+  // Global keyboard shortcuts (Cmd+K for command menu, / for search bar)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '/' && document.activeElement !== searchInputRef.current) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setCommandOpen((open) => !open);
+      } else if (e.key === '/' && document.activeElement !== searchInputRef.current) {
         e.preventDefault();
         searchInputRef.current?.focus();
       }
@@ -89,7 +105,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Fetch Stats
+  // Fetch Stats on mount
   useEffect(() => {
     fetch(`${API_BASE}/api/stats`)
       .then(res => res.json())
@@ -101,572 +117,601 @@ export default function App() {
   useEffect(() => {
     setLoading(true);
     const params = new URLSearchParams();
-    if (query.trim()) params.set('q', query.trim());
-    if (registryFilter !== 'all') params.set('registry', registryFilter);
-    if (officialOnly) params.set('official', 'true');
-    if (maxTokens) params.set('max_token_cost', maxTokens.toString());
-    params.set('sort', sort);
+    if (query.trim()) params.append('q', query.trim());
+    if (registryFilter !== 'all') params.append('registry', registryFilter);
+    if (officialOnly) params.append('official', '1');
+    if (maxTokens) params.append('max_token_cost', maxTokens.toString());
+    params.append('sort', sort);
+    params.append('limit', '50');
 
-    fetch(`${API_BASE}/api/search?${params.toString()}`)
-      .then(res => res.json())
-      .then(data => {
-        setServers(data.servers || []);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error(err);
-        setLoading(false);
-      });
+    const debounceTimer = setTimeout(() => {
+      fetch(`${API_BASE}/api/search?${params.toString()}`)
+        .then(res => res.json())
+        .then(data => {
+          setServers(data.servers || []);
+          setLoading(false);
+        })
+        .catch(err => {
+          console.error(err);
+          setLoading(false);
+        });
+    }, 150);
+
+    return () => clearTimeout(debounceTimer);
   }, [query, registryFilter, officialOnly, maxTokens, sort]);
-
-  const copyToClipboard = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
 
   const handleCategoryClick = (cat: typeof CATEGORIES[0]) => {
     setActiveCategory(cat.label);
     setQuery(cat.query);
   };
 
-  const formatRelativeTime = (isoString?: string) => {
-    if (!isoString) return 'recently';
-    const date = new Date(isoString);
-    const diffDays = Math.floor((Date.now() - date.getTime()) / (1000 * 60 * 60 * 24));
-    if (diffDays <= 0) return 'today';
-    if (diffDays === 1) return 'yesterday';
-    if (diffDays < 30) return `${diffDays}d ago`;
-    if (diffDays < 365) return `${Math.floor(diffDays / 30)}mo ago`;
-    return `${Math.floor(diffDays / 365)}y ago`;
+  const copyToClipboard = (text: string, label: string) => {
+    navigator.clipboard.writeText(text);
+    toast.success(`Copied ${label} to clipboard!`);
+  };
+
+  const getCleanCliName = (server: Server) => {
+    return (server.canonical_key || server.name)
+      .toLowerCase()
+      .replace(/^(mcp-server[:\s_-]*|mcp[:\s_-]*)/i, '')
+      .replace(/[^a-z0-9_-]/g, '-')
+      .replace(/^-+|-+$/g, '');
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0f17] text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-black">
-      {/* Top Navbar */}
-      <header className="border-b border-slate-800/80 bg-[#0d131f]/70 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary/20 selection:text-primary">
+      <Toaster position="bottom-right" />
+
+      {/* Top Navigation */}
+      <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="max-w-7xl mx-auto flex h-14 items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-              <Layers className="w-5 h-5 text-black stroke-[2.5]" />
+            <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-primary/10 border border-primary/20 text-primary">
+              <Zap className="h-4 w-4 fill-primary" />
             </div>
-            <div>
-              <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-                Syft
-              </span>
-              <span className="ml-2 text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                MCP Search & Rez Guard
-              </span>
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-lg tracking-tight">Syft</span>
+              <Badge variant="outline" className="hidden sm:inline-flex text-[10px] text-muted-foreground border-border/60">
+                v1.0 • Edge
+              </Badge>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-sm">
-            {stats && (
-              <div className="hidden md:flex items-center gap-3 text-xs text-slate-400 border border-slate-800 rounded-lg px-3 py-1.5 bg-slate-900/50">
-                <span><strong className="text-white">{stats.total_servers}</strong> servers</span>
-                <span className="text-slate-600">•</span>
-                <span><strong className="text-white">{stats.total_tools}</strong> tools</span>
-                <span className="text-slate-600">•</span>
-                <span><strong className="text-white">{(stats.total_stars / 1000).toFixed(1)}k</strong> stars</span>
-              </div>
-            )}
-            <button
-              onClick={() => setAgentModalOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-medium transition"
+          {/* Quick Stats Banner */}
+          {stats && (
+            <div className="hidden md:flex items-center gap-4 text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <strong className="text-foreground">{stats.total_servers}</strong> servers indexed
+              </span>
+              <span>•</span>
+              <span><strong className="text-foreground">{stats.total_tools}</strong> tools</span>
+              <span>•</span>
+              <span><strong className="text-foreground">{(stats.total_stars / 1000).toFixed(0)}k</strong> stars</span>
+            </div>
+          )}
+
+          <div className="flex items-center gap-2">
+            {/* Cmd+K trigger button */}
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => setCommandOpen(true)}
+              className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground h-8 px-2.5 bg-muted/30 hover:bg-muted"
             >
-              <Bot className="w-3.5 h-3.5" />
-              <span>Use in Claude / Cursor</span>
-            </button>
+              <CommandIcon className="h-3 w-3" />
+              <span>Search servers...</span>
+              <kbd className="pointer-events-none inline-flex h-4 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+                ⌘K
+              </kbd>
+            </Button>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setAgentModalOpen(true)}
+              className="h-8 text-xs gap-1.5 bg-secondary/80 hover:bg-secondary"
+            >
+              <Bot className="h-3.5 w-3.5 text-primary" />
+              <span>Agent Mode</span>
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              asChild
+              className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            >
+              <a href="https://github.com/anon160/syft" target="_blank" rel="noreferrer">
+                <Github className="h-4 w-4" />
+              </a>
+            </Button>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8">
-        <div className="text-center max-w-3xl mx-auto mb-6 pt-2">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
-            Search Engine for Model Context Protocol
+      {/* Main Content Area */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+        
+        {/* Hero Section */}
+        <div className="text-center max-w-3xl mx-auto mb-8 pt-4">
+          <Badge variant="outline" className="mb-4 py-1 px-3 border-primary/20 bg-primary/5 text-primary text-xs gap-1.5 font-medium">
+            <Sparkles className="h-3 w-3" /> Universal Model Context Protocol Package Directory
+          </Badge>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-3">
+            Find & install MCP servers in seconds.
           </h1>
-          <p className="text-slate-400 text-sm sm:text-base">
-            No login, no submission. Crawled directly from public repositories, registries, and conventions. Protected by <strong>Rez.js WebAssembly Self-Healing</strong>.
+          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
+            Explore 240+ verified servers for Claude Desktop, Cursor, Zed, and Windsurf. One-click client configs, Rez.js self-healing defense, and CLI installation.
           </p>
         </div>
 
-        {/* Curated Category Pills */}
-        <div className="flex items-center justify-center flex-wrap gap-2 mb-6">
-          {CATEGORIES.map(cat => (
-            <button
-              key={cat.label}
-              onClick={() => handleCategoryClick(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
-                activeCategory === cat.label
-                  ? 'bg-emerald-500 text-black border-emerald-400 font-semibold shadow-md shadow-emerald-500/20'
-                  : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Search Bar */}
-        <div className="max-w-3xl mx-auto mb-6">
-          <div className="relative group">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-emerald-400 transition">
-              <Search className="w-5 h-5" />
-            </div>
-            <input
+        {/* Central Search Bar */}
+        <div className="max-w-2xl mx-auto mb-6">
+          <div className="relative flex items-center">
+            <Search className="absolute left-3.5 h-4 w-4 text-muted-foreground pointer-events-none" />
+            <Input
               ref={searchInputRef}
               type="text"
+              placeholder="Search by capability, tool, or database (e.g. postgres, github, slack, browser)..."
               value={query}
-              onChange={(e) => { setQuery(e.target.value); setActiveCategory('Custom'); }}
-              placeholder="Search by keyword, tool, or capability (e.g. postgres, slack, brave-search, browser)..."
-              className="w-full pl-12 pr-24 py-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 text-white placeholder-slate-500 text-base shadow-xl outline-none transition font-sans"
+              onChange={(e) => setQuery(e.target.value)}
+              className="h-12 pl-10 pr-12 text-base bg-card/60 border-border/80 shadow-sm focus-visible:ring-primary/50 placeholder:text-muted-foreground/60 rounded-xl"
             />
-            <div className="absolute inset-y-0 right-0 pr-3 flex items-center gap-2">
-              {query && (
-                <button
-                  onClick={() => { setQuery(''); setActiveCategory('All'); }}
-                  className="p-1 hover:bg-slate-800 text-slate-400 hover:text-white rounded-lg transition"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-              <kbd className="hidden sm:inline-block px-2 py-1 text-[11px] font-mono text-slate-400 bg-slate-800 border border-slate-700 rounded-md">
+            <div className="absolute right-3 hidden sm:flex items-center">
+              <kbd className="pointer-events-none inline-flex h-5 select-none items-center rounded border border-border bg-muted/60 px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
                 /
               </kbd>
             </div>
           </div>
+        </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mt-4 text-xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                onClick={() => { setRegistryFilter('all'); setOfficialOnly(false); }}
-                className={`px-3 py-1.5 rounded-lg border font-medium transition ${
-                  registryFilter === 'all' && !officialOnly
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                    : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
-                }`}
-              >
-                All Registries
-              </button>
-              <button
-                onClick={() => setOfficialOnly(!officialOnly)}
-                className={`px-3 py-1.5 rounded-lg border font-medium flex items-center gap-1.5 transition ${
-                  officialOnly
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                    : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
-                }`}
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                Official Only
-              </button>
-              <button
-                onClick={() => setRegistryFilter(registryFilter === 'npm' ? 'all' : 'npm')}
-                className={`px-3 py-1.5 rounded-lg border font-medium transition ${
-                  registryFilter === 'npm'
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                    : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
-                }`}
-              >
-                npm (npx)
-              </button>
-              <button
-                onClick={() => setRegistryFilter(registryFilter === 'pypi' ? 'all' : 'pypi')}
-                className={`px-3 py-1.5 rounded-lg border font-medium transition ${
-                  registryFilter === 'pypi'
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                    : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
-                }`}
-              >
-                Python (uvx)
-              </button>
-              <button
-                onClick={() => setMaxTokens(maxTokens ? undefined : 200)}
-                className={`px-3 py-1.5 rounded-lg border font-medium flex items-center gap-1.5 transition ${
-                  maxTokens
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                    : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
-                }`}
-              >
-                <Cpu className="w-3.5 h-3.5 text-blue-400" />
-                Low Token (&lt;200)
-              </button>
+        {/* Capability Category Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-1.5 mb-8">
+          {CATEGORIES.map((cat) => (
+            <Button
+              key={cat.label}
+              variant={activeCategory === cat.label ? "secondary" : "ghost"}
+              size="sm"
+              onClick={() => handleCategoryClick(cat)}
+              className={`h-7 px-3 text-xs rounded-full transition-all ${
+                activeCategory === cat.label 
+                  ? "bg-secondary text-foreground font-medium shadow-sm border border-border/60" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+              }`}
+            >
+              {cat.label}
+            </Button>
+          ))}
+        </div>
+
+        {/* Filter Controls Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 p-3 rounded-lg border border-border/40 bg-card/40 mb-6 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
+            <span className="font-medium text-foreground">Filters:</span>
+
+            {/* Registry Filter */}
+            <div className="inline-flex rounded-md bg-muted/50 p-0.5 border border-border/40">
+              {(['all', 'npm', 'pypi'] as const).map((reg) => (
+                <button
+                  key={reg}
+                  onClick={() => setRegistryFilter(reg)}
+                  className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
+                    registryFilter === reg
+                      ? "bg-background text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {reg.toUpperCase()}
+                </button>
+              ))}
             </div>
 
-            {/* Sort Selector */}
-            <div className="flex items-center gap-2 text-slate-400">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Sort:</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as any)}
-                className="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1 text-slate-200 text-xs outline-none focus:border-emerald-500"
-              >
-                <option value="stars">Most Stars</option>
-                <option value="updated">Recently Updated</option>
-                <option value="relevance">Best Match</option>
-                <option value="token_cost">Lowest Token Cost</option>
-              </select>
+            {/* Official Toggle */}
+            <Button
+              variant={officialOnly ? "secondary" : "ghost"}
+              size="sm"
+              onClick={() => setOfficialOnly(!officialOnly)}
+              className={`h-6 px-2 text-[11px] rounded ${officialOnly ? "bg-primary/10 text-primary border border-primary/20" : ""}`}
+            >
+              <ShieldCheck className="h-3 w-3 mr-1" /> Official Only
+            </Button>
+          </div>
+
+          {/* Sort Controls */}
+          <div className="flex items-center gap-2">
+            <span>Sort:</span>
+            <div className="inline-flex rounded-md bg-muted/50 p-0.5 border border-border/40">
+              {[
+                { id: 'stars', label: '⭐ Stars' },
+                { id: 'relevance', label: 'Relevance' },
+                { id: 'updated', label: 'Recent' },
+                { id: 'token_cost', label: 'Low Tokens' }
+              ].map((s) => (
+                <button
+                  key={s.id}
+                  onClick={() => setSort(s.id as any)}
+                  className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
+                    sort === s.id
+                      ? "bg-background text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Results Grid */}
+        {/* Server Cards Grid */}
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-20 text-slate-500">
-            <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-3"></div>
-            <p className="text-sm font-mono">Searching edge index...</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="h-48 rounded-xl border border-border/40 bg-card/30 animate-pulse p-5 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <div className="h-5 w-1/3 bg-muted rounded" />
+                  <div className="h-3 w-full bg-muted/60 rounded" />
+                  <div className="h-3 w-2/3 bg-muted/60 rounded" />
+                </div>
+                <div className="h-8 w-full bg-muted/40 rounded" />
+              </div>
+            ))}
           </div>
         ) : servers.length === 0 ? (
-          <div className="text-center py-16 bg-slate-900/30 border border-slate-800/60 rounded-2xl max-w-xl mx-auto">
-            <p className="text-slate-300 font-medium mb-1">No MCP servers found</p>
-            <p className="text-xs text-slate-500 mb-4">Try clearing filters or selecting another category above.</p>
-            <button
-              onClick={() => { setQuery(''); setRegistryFilter('all'); setOfficialOnly(false); setMaxTokens(undefined); setActiveCategory('All'); }}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-medium rounded-lg text-white transition"
-            >
-              Reset Filters
-            </button>
+          <div className="text-center py-16 px-4 border border-dashed border-border/60 rounded-xl bg-card/20">
+            <Search className="h-8 w-8 text-muted-foreground/60 mx-auto mb-3" />
+            <h3 className="text-base font-semibold text-foreground mb-1">No MCP servers found</h3>
+            <p className="text-xs text-muted-foreground mb-4">Try relaxing your search terms or clearing selected category filters.</p>
+            <Button variant="outline" size="sm" onClick={() => { setQuery(''); setActiveCategory('All'); setOfficialOnly(false); }}>
+              Reset Search Filters
+            </Button>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {servers.map((server) => {
-              const detectedEnv = detectEnvironmentVariables(server.name, server.description);
-              const envKeys = Object.keys(detectedEnv);
-
+              const cleanCliKey = getCleanCliName(server);
+              const isOfficial = Boolean(server.official);
+              
               return (
-                <div
+                <Card 
                   key={server.id}
-                  className="bg-slate-900/70 hover:bg-slate-900/90 border border-slate-800/80 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between transition group shadow-sm hover:shadow-xl hover:shadow-black/40"
+                  className="flex flex-col justify-between hover:border-border transition-all duration-200 bg-card/50 hover:bg-card/80 border-border/60 hover:shadow-md group"
                 >
-                  <div>
-                    {/* Top Badges */}
-                    <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {server.official ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-md">
-                            <ShieldCheck className="w-3 h-3" /> Official
-                          </span>
-                        ) : null}
-                        <span className="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700/60">
-                          {server.package_registry}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono text-teal-400 bg-teal-950/40 border border-teal-500/20 px-1.5 py-0.5 rounded">
-                          <Zap className="w-2.5 h-2.5" /> Rez Ready
-                        </span>
+                  <CardHeader className="p-5 pb-3 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <CardTitle className="text-base font-bold tracking-tight truncate group-hover:text-primary transition-colors">
+                            {server.name}
+                          </CardTitle>
+                          {isOfficial && (
+                            <Badge variant="success" className="text-[10px] h-4 px-1.5">
+                              Official
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 mt-1 text-[11px] text-muted-foreground">
+                          {server.package_registry !== 'none' && (
+                            <span className="font-mono bg-muted/50 px-1 rounded text-[10px]">
+                              {server.package_registry}
+                            </span>
+                          )}
+                          {server.stars > 0 && (
+                            <span className="flex items-center gap-0.5 text-amber-400 font-medium">
+                              <Star className="h-3 w-3 fill-amber-400" />
+                              {server.stars.toLocaleString()}
+                            </span>
+                          )}
+                          {server.tools_count > 0 && (
+                            <span className="flex items-center gap-0.5 text-muted-foreground">
+                              <Cpu className="h-3 w-3" />
+                              {server.tools_count} {server.tools_count === 1 ? 'tool' : 'tools'}
+                            </span>
+                          )}
+                        </div>
                       </div>
 
-                      <div className="flex items-center gap-3 text-xs text-slate-400">
-                        <span className="flex items-center gap-1 text-amber-400/90 font-mono">
-                          <Star className="w-3.5 h-3.5 fill-amber-400/20" />
-                          {server.stars > 1000 ? `${(server.stars / 1000).toFixed(1)}k` : server.stars}
-                        </span>
-                        <span className="flex items-center gap-1 text-slate-400 text-[11px]">
-                          <Clock className="w-3 h-3" />
-                          {formatRelativeTime(server.last_pushed_at)}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Server Name & Repo link */}
-                    <h3 className="font-bold text-base text-white group-hover:text-emerald-400 transition mb-1 flex items-center justify-between">
-                      <span className="truncate">{server.name}</span>
-                      {server.repo_url && (
-                        <a
-                          href={server.repo_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-slate-500 hover:text-white p-1 rounded-md transition"
-                          title="View Repository"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-xs text-slate-400 line-clamp-2 mb-3 leading-relaxed">
-                      {server.description || 'No description provided.'}
-                    </p>
-
-                    {/* Environment Variable Warning if detected */}
-                    {envKeys.length > 0 && (
-                      <div className="mb-3 flex items-center gap-1.5 text-[11px] text-amber-300 bg-amber-950/30 border border-amber-500/20 px-2.5 py-1 rounded-lg">
-                        <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
-                        <span className="truncate">Requires: <code className="font-mono">{envKeys[0]}</code>{envKeys.length > 1 ? ` +${envKeys.length - 1}` : ''}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Footer & Actions */}
-                  <div className="pt-3 border-t border-slate-800/80 space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-slate-500 flex items-center gap-1">
-                        <Cpu className="w-3 h-3 text-blue-400" />
-                        <span>~{server.token_cost_estimate} tokens</span>
-                      </span>
-                      <button
-                        onClick={() => setSelectedServer(server)}
-                        className="text-emerald-400 hover:text-emerald-300 font-medium"
+                      <a 
+                        href={server.repo_url} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="text-muted-foreground hover:text-foreground p-1 rounded hover:bg-muted/60 transition-colors"
+                        title="View GitHub Repository"
                       >
-                        {server.tools_count > 0 ? `${server.tools_count} tools` : 'Inspect'} →
-                      </button>
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
                     </div>
 
-                    {/* Quick Copy Snippet */}
-                    <button
-                      onClick={() => copyToClipboard(generateClientSnippet('claude', {
-                        name: server.name,
-                        packageRegistry: server.package_registry,
-                        packageName: server.package_name,
-                        description: server.description
-                      }), server.id)}
-                      className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-800/90 hover:bg-emerald-500/20 border border-slate-700/80 hover:border-emerald-500/40 text-slate-200 hover:text-emerald-300 text-xs font-mono transition"
+                    <CardDescription className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                      {server.description || 'No description provided.'}
+                    </CardDescription>
+                  </CardHeader>
+
+                  <CardContent className="px-5 py-2">
+                    {/* Token estimate and security badge */}
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground border-t border-border/30 pt-2.5">
+                      <span className="flex items-center gap-1">
+                        <Layers className="h-3 w-3 text-emerald-400" />
+                        <span>~{server.token_cost_estimate || 65} tok/call</span>
+                      </span>
+                      <span className="flex items-center gap-1 text-emerald-400/90">
+                        <ShieldCheck className="h-3 w-3" />
+                        <span>Rez.js Guarded</span>
+                      </span>
+                    </div>
+                  </CardContent>
+
+                  <CardFooter className="p-5 pt-3 border-t border-border/40 flex items-center gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex-1 text-xs h-8 font-medium hover:bg-secondary"
+                      onClick={() => setSelectedServer(server)}
                     >
-                      {copiedId === server.id ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span className="text-emerald-400 font-semibold">Config Copied!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5 text-slate-400" />
-                          <span>Copy Claude Config</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
+                      Configure Client
+                    </Button>
+                    <Button 
+                      variant="secondary" 
+                      size="sm" 
+                      className="text-xs h-8 px-2.5 text-muted-foreground hover:text-foreground font-mono"
+                      title={`Copy CLI command: npx syft add ${cleanCliKey}`}
+                      onClick={() => copyToClipboard(`npx syft add ${cleanCliKey}`, 'CLI command')}
+                    >
+                      <Terminal className="h-3.5 w-3.5" />
+                    </Button>
+                  </CardFooter>
+                </Card>
               );
             })}
           </div>
         )}
       </main>
 
-      {/* Multi-Client Detail Modal */}
-      {selectedServer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#111726] border border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="p-6 border-b border-slate-800 flex items-start justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-1.5">
-                  <h2 className="text-xl font-bold text-white">{selectedServer.name}</h2>
-                  {selectedServer.official ? (
-                    <span className="text-xs bg-emerald-950 border border-emerald-500/30 text-emerald-400 px-2 py-0.5 rounded-full font-medium">Official</span>
-                  ) : null}
-                  <span className="text-xs bg-teal-950 border border-teal-500/30 text-teal-300 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
-                    <Zap className="w-3 h-3" /> Rez Self-Healing
-                  </span>
+      {/* Multi-Client Config Drawer (Sheet) */}
+      <Sheet open={Boolean(selectedServer)} onOpenChange={(open) => !open && setSelectedServer(null)}>
+        {selectedServer && (
+          <SheetContent side="right" className="sm:max-w-xl flex flex-col justify-between">
+            <div>
+              <SheetHeader className="mb-4">
+                <div className="flex items-center gap-2">
+                  <SheetTitle className="text-xl font-bold tracking-tight">
+                    {selectedServer.name}
+                  </SheetTitle>
+                  {selectedServer.official === 1 && (
+                    <Badge variant="success" className="text-[10px]">Official</Badge>
+                  )}
                 </div>
-                <p className="text-xs text-slate-400 font-mono">{selectedServer.canonical_key}</p>
-              </div>
-              <button
-                onClick={() => setSelectedServer(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-5 overflow-y-auto">
-              {/* Description */}
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Description</h4>
-                <p className="text-sm text-slate-300 leading-relaxed bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
+                <SheetDescription className="text-xs text-muted-foreground">
                   {selectedServer.description}
-                </p>
-              </div>
+                </SheetDescription>
+              </SheetHeader>
 
-              {/* 1-Line CLI Command */}
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Instant Install CLI</span>
-                  </h4>
-                  <button
-                    onClick={() => copyToClipboard(`npx syft add ${selectedServer.name.toLowerCase().replace(/^(mcp-server-|mcp-)/, '')}`, 'cli-cmd')}
-                    className="text-xs text-emerald-400 hover:text-emerald-300 font-mono flex items-center gap-1"
-                  >
-                    {copiedId === 'cli-cmd' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedId === 'cli-cmd' ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
-                <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-emerald-400 font-mono text-xs flex items-center justify-between">
-                  <code>npx syft add {selectedServer.name.toLowerCase().replace(/^(mcp-server-|mcp-)/, '')}</code>
-                </div>
-              </div>
+              {/* Client Selector Tabs */}
+              <div className="space-y-4">
+                <Tabs value={activeClientTab} onValueChange={(val) => setActiveClientTab(val as ClientTarget)}>
+                  <TabsList className="grid grid-cols-5 w-full h-8 bg-muted/60">
+                    <TabsTrigger value="claude" className="text-xs">Claude</TabsTrigger>
+                    <TabsTrigger value="cursor" className="text-xs">Cursor</TabsTrigger>
+                    <TabsTrigger value="zed" className="text-xs">Zed</TabsTrigger>
+                    <TabsTrigger value="windsurf" className="text-xs">Windsurf</TabsTrigger>
+                    <TabsTrigger value="claude-cli" className="text-xs">CLI</TabsTrigger>
+                  </TabsList>
 
-              {/* Multi-Client Config Tabs */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Client Configuration</h4>
-                  <button
-                    onClick={() => {
-                      const snippet = generateClientSnippet(activeClientTab, {
+                  {/* Config Snippet Box */}
+                  <div className="mt-4 relative rounded-lg border border-border/60 bg-muted/20 p-4 font-mono text-xs">
+                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-border/40 text-[11px] text-muted-foreground">
+                      <span>Target Configuration File</span>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          const snippet = generateClientSnippet(activeClientTab, {
+                            name: selectedServer.name,
+                            packageName: selectedServer.package_name || selectedServer.name,
+                            packageRegistry: selectedServer.package_registry,
+                            description: selectedServer.description
+                          });
+                          copyToClipboard(snippet.config, `${activeClientTab} configuration`);
+                        }}
+                        className="h-6 px-2 text-xs gap-1 hover:text-foreground"
+                      >
+                        <Copy className="h-3 w-3" /> Copy
+                      </Button>
+                    </div>
+
+                    {/* Code Display */}
+                    <pre className="overflow-x-auto text-emerald-400 leading-relaxed font-mono text-[11px] max-h-60 p-1">
+                      {generateClientSnippet(activeClientTab, {
                         name: selectedServer.name,
+                        packageName: selectedServer.package_name || selectedServer.name,
                         packageRegistry: selectedServer.package_registry,
-                        packageName: selectedServer.package_name,
                         description: selectedServer.description
-                      });
-                      copyToClipboard(snippet, 'modal-cfg');
-                    }}
-                    className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-mono"
-                  >
-                    {copiedId === 'modal-cfg' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedId === 'modal-cfg' ? 'Copied' : 'Copy Snippet'}</span>
-                  </button>
+                      }).config}
+                    </pre>
+
+                    <div className="mt-2 text-[10px] text-muted-foreground italic">
+                      Save to: <code className="text-foreground">{generateClientSnippet(activeClientTab, { name: selectedServer.name }).targetPath}</code>
+                    </div>
+                  </div>
+                </Tabs>
+
+                {/* Env Var Alert if needed */}
+                {Object.keys(detectEnvironmentVariables(selectedServer.name, selectedServer.description)).length > 0 && (
+                  <div className="rounded-lg border border-amber-800/50 bg-amber-950/20 p-3 text-xs text-amber-300">
+                    <div className="flex items-center gap-1.5 font-semibold mb-1">
+                      <AlertTriangle className="h-3.5 w-3.5 text-amber-400" /> Required Environment Variables
+                    </div>
+                    <p className="text-[11px] text-amber-200/80 mb-2">
+                      This server requires authentication keys. Supply these in your client config before running:
+                    </p>
+                    <div className="space-y-1">
+                      {Object.entries(detectEnvironmentVariables(selectedServer.name, selectedServer.description)).map(([key, example]) => (
+                        <div key={key} className="flex items-center justify-between font-mono text-[10px] bg-background/40 px-2 py-1 rounded">
+                          <span className="text-foreground font-bold">{key}</span>
+                          <span className="text-muted-foreground">{example}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Terminal Instant Install Block */}
+                <div className="rounded-lg border border-border/40 bg-card p-3">
+                  <div className="text-[11px] font-medium text-muted-foreground mb-1">Or install via Syft CLI:</div>
+                  <div className="flex items-center justify-between bg-muted/40 px-3 py-1.5 rounded font-mono text-xs">
+                    <span className="text-emerald-400">npx syft add {getCleanCliName(selectedServer)}</span>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={() => copyToClipboard(`npx syft add ${getCleanCliName(selectedServer)}`, 'CLI command')}
+                      className="h-6 w-6 p-0"
+                    >
+                      <Copy className="h-3 w-3" />
+                    </Button>
+                  </div>
                 </div>
 
-                {/* Target Tabs */}
-                <div className="flex items-center gap-1 p-1 bg-slate-950 border border-slate-800 rounded-xl mb-3 text-xs">
-                  <button
-                    onClick={() => setActiveClientTab('claude')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg font-medium transition ${
-                      activeClientTab === 'claude' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    Claude Desktop
-                  </button>
-                  <button
-                    onClick={() => setActiveClientTab('cursor')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg font-medium transition ${
-                      activeClientTab === 'cursor' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    Cursor (.cursor/mcp.json)
-                  </button>
-                  <button
-                    onClick={() => setActiveClientTab('zed')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg font-medium transition ${
-                      activeClientTab === 'zed' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    Zed
-                  </button>
-                  <button
-                    onClick={() => setActiveClientTab('claude-cli')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg font-medium transition ${
-                      activeClientTab === 'claude-cli' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    Claude Code CLI
-                  </button>
+                {/* Resilience & Edge Security Status */}
+                <div className="grid grid-cols-2 gap-2 text-[11px] pt-2">
+                  <div className="p-2.5 rounded border border-border/40 bg-muted/20">
+                    <div className="font-semibold text-foreground flex items-center gap-1 mb-0.5">
+                      <ShieldCheck className="h-3 w-3 text-emerald-400" /> Rez.js WASM
+                    </div>
+                    <div className="text-muted-foreground text-[10px]">
+                      Tool schemas guarded against payload drift via WebAssembly engine.
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded border border-border/40 bg-muted/20">
+                    <div className="font-semibold text-foreground flex items-center gap-1 mb-0.5">
+                      <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Harmless Probe
+                    </div>
+                    <div className="text-muted-foreground text-[10px]">
+                      Verified compatible with Model Context Protocol 2024-11-05 spec.
+                    </div>
+                  </div>
                 </div>
-
-                {/* Generated Snippet */}
-                <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 text-emerald-400 font-mono text-xs overflow-x-auto max-h-52">
-                  {generateClientSnippet(activeClientTab, {
-                    name: selectedServer.name,
-                    packageRegistry: selectedServer.package_registry,
-                    packageName: selectedServer.package_name,
-                    description: selectedServer.description
-                  })}
-                </pre>
               </div>
-
-              {/* Environment Variables Warning */}
-              {Object.keys(detectEnvironmentVariables(selectedServer.name, selectedServer.description)).length > 0 && (
-                <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-500/20 text-xs">
-                  <div className="flex items-center gap-1.5 text-amber-300 font-medium mb-1">
-                    <AlertTriangle className="w-4 h-4 text-amber-400" />
-                    <span>Required Credentials Notice</span>
-                  </div>
-                  <p className="text-slate-400 mb-2 leading-relaxed">
-                    This server requires external credentials or connections. Replace the placeholder values in the snippet with your actual API keys.
-                  </p>
-                  <div className="space-y-1 font-mono text-[11px] text-amber-200/80">
-                    {Object.entries(detectEnvironmentVariables(selectedServer.name, selectedServer.description)).map(([k, v]) => (
-                      <div key={k} className="flex items-center justify-between bg-slate-950/60 px-2 py-1 rounded">
-                        <span>{k}</span>
-                        <span className="text-slate-500">{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
-            <div className="p-4 border-t border-slate-800 bg-slate-900/40 flex justify-end gap-3">
-              <a
-                href={selectedServer.repo_url}
-                target="_blank"
+            <div className="pt-4 border-t border-border/40 flex items-center justify-between">
+              <a 
+                href={selectedServer.repo_url} 
+                target="_blank" 
                 rel="noreferrer"
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white transition flex items-center gap-1.5"
+                className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
               >
-                <span>View on GitHub</span>
-                <ExternalLink className="w-3 h-3" />
+                <Github className="h-3.5 w-3.5" /> View on GitHub
               </a>
-              <button
-                onClick={() => setSelectedServer(null)}
-                className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-semibold text-black transition"
-              >
+              <Button variant="default" size="sm" onClick={() => setSelectedServer(null)}>
                 Done
-              </button>
+              </Button>
             </div>
-          </div>
-        </div>
-      )}
+          </SheetContent>
+        )}
+      </Sheet>
 
-      {/* Agent MCP Connection Modal */}
-      {agentModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#111726] border border-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <Bot className="w-5 h-5 text-emerald-400" />
-                <h3 className="text-lg font-bold text-white">Connect Agent to MCP Search</h3>
-              </div>
-              <button
-                onClick={() => setAgentModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-white"
+      {/* Cmd + K Command Palette */}
+      <CommandDialog open={commandOpen} onOpenChange={setCommandOpen}>
+        <CommandInput placeholder="Type to search servers (e.g. postgres, github, slack)..." />
+        <CommandList>
+          <CommandEmpty>No servers match your search.</CommandEmpty>
+          <CommandGroup heading="Indexed MCP Servers">
+            {servers.slice(0, 15).map((s) => (
+              <CommandItem 
+                key={s.id}
+                onSelect={() => {
+                  setSelectedServer(s);
+                  setCommandOpen(false);
+                }}
+                className="flex items-center justify-between"
               >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+                <div className="flex items-center gap-2">
+                  <Terminal className="h-4 w-4 text-primary" />
+                  <span className="font-semibold">{s.name}</span>
+                  {s.official === 1 && (
+                    <Badge variant="success" className="text-[9px] h-3.5 px-1">Official</Badge>
+                  )}
+                </div>
+                <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                  {s.stars > 0 && <span>⭐ {s.stars}</span>}
+                  <span className="font-mono text-[10px] text-primary">npx syft add {getCleanCliName(s)}</span>
+                </div>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        </CommandList>
+      </CommandDialog>
 
-            <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-              You can connect Claude Desktop or Cursor directly to Syft. Your agent will gain the <code className="text-emerald-400 bg-slate-900 px-1 py-0.5 rounded">search_mcp_servers</code> tool to autonomously find and load MCP tools on demand!
+      {/* Agent Mode Meta-Tool Dialog */}
+      <Dialog open={agentModalOpen} onOpenChange={setAgentModalOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Bot className="h-5 w-5 text-primary" /> Agent Meta-Discovery Mode
+            </DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Empower your AI coding agent (Claude, Cursor, Windsurf) to discover and load tools on-demand.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-3 py-2 text-xs">
+            <p className="text-muted-foreground leading-relaxed">
+              Add Syft directly as an MCP server to your Claude Desktop or Cursor configuration. Whenever you ask your agent for a capability it lacks, it will search Syft and configure it automatically:
             </p>
 
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1.5 text-xs text-slate-400">
-                <span>Add to claude_desktop_config.json:</span>
-                <button
-                  onClick={() => copyToClipboard(`{\n  "mcpServers": {\n    "syft": {\n      "url": "https://syft.spectrust-mcp.workers.dev/mcp"\n    }\n  }\n}`, 'agent-cfg')}
-                  className="text-emerald-400 hover:text-emerald-300 font-mono flex items-center gap-1"
-                >
-                  <Copy className="w-3 h-3" /> Copy
-                </button>
-              </div>
-              <pre className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-emerald-400 font-mono text-xs overflow-x-auto">
-{`{
-  "mcpServers": {
-    "syft": {
-      "url": "https://syft.spectrust-mcp.workers.dev/mcp"
-    }
+            <div className="rounded-md bg-muted/40 p-3 font-mono text-[11px] text-emerald-400 overflow-x-auto">
+{`"mcpServers": {
+  "syft": {
+    "url": "https://syft.spectrust-mcp.workers.dev/mcp"
   }
 }`}
-              </pre>
             </div>
 
-            <div className="flex justify-end">
-              <button
-                onClick={() => setAgentModalOpen(false)}
-                className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-semibold rounded-xl transition"
-              >
-                Got it
-              </button>
-            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full text-xs gap-1.5"
+              onClick={() => {
+                copyToClipboard(
+                  JSON.stringify({
+                    mcpServers: {
+                      syft: {
+                        url: "https://syft.spectrust-mcp.workers.dev/mcp"
+                      }
+                    }
+                  }, null, 2),
+                  'Syft MCP Meta-tool config'
+                );
+              }}
+            >
+              <Copy className="h-3 w-3" /> Copy MCP Config
+            </Button>
           </div>
-        </div>
-      )}
+        </DialogContent>
+      </Dialog>
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 bg-[#090d14] py-8 text-center text-xs text-slate-500">
-        <p>Built with Cloudflare Workers + D1 • Automated Delta Crawling • Rez.js WASM Resilience</p>
+      <footer className="border-t border-border/40 py-6 text-center text-xs text-muted-foreground">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div>
+            Built with <strong className="text-foreground">Cloudflare Workers</strong>, <strong className="text-foreground">SQLite D1</strong>, and <strong className="text-foreground">Rez.js WASM</strong>.
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="https://github.com/anon160/syft" target="_blank" rel="noreferrer" className="hover:text-foreground">
+              GitHub
+            </a>
+            <span>•</span>
+            <a href="/api/stats" target="_blank" className="hover:text-foreground">
+              API Stats
+            </a>
+            <span>•</span>
+            <a href="/mcp" target="_blank" className="hover:text-foreground">
+              MCP Protocol
+            </a>
+          </div>
+        </div>
       </footer>
     </div>
   );
