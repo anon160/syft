@@ -17,13 +17,17 @@ import {
   Sparkles,
   Command as CommandIcon,
   Github,
-  CheckCircle2
+  CheckCircle2,
+  BarChart3,
+  Globe,
+  TrendingUp
 } from 'lucide-react';
 import { 
   ClientTarget, 
   generateClientSnippet, 
   detectEnvironmentVariables 
 } from './config-generator';
+import { track } from './lib/tracker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -87,11 +91,17 @@ export default function App() {
   const [activeClientTab, setActiveClientTab] = useState<ClientTarget>('claude');
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
   const [agentModalOpen, setAgentModalOpen] = useState<boolean>(false);
+  const [analyticsModalOpen, setAnalyticsModalOpen] = useState<boolean>(false);
+  const [analyticsData, setAnalyticsData] = useState<any>(null);
+  const [demandData, setDemandData] = useState<any>(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState<boolean>(false);
   
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Global keyboard shortcuts (Cmd+K for command menu, / for search bar)
   useEffect(() => {
+    track('pageview');
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
@@ -113,7 +123,7 @@ export default function App() {
       .catch(() => {});
   }, []);
 
-  // Fetch Search Results
+  // Fetch Search Results & Track Query
   useEffect(() => {
     setLoading(true);
     const params = new URLSearchParams();
@@ -130,6 +140,9 @@ export default function App() {
         .then(data => {
           setServers(data.servers || []);
           setLoading(false);
+          if (query.trim()) {
+            track('search', { query: query.trim(), results_count: (data.servers || []).length });
+          }
         })
         .catch(err => {
           console.error(err);
@@ -139,6 +152,19 @@ export default function App() {
 
     return () => clearTimeout(debounceTimer);
   }, [query, registryFilter, officialOnly, maxTokens, sort]);
+
+  const openAnalytics = () => {
+    setAnalyticsModalOpen(true);
+    setAnalyticsLoading(true);
+    Promise.all([
+      fetch(`${API_BASE}/api/analytics/stats`).then(r => r.json()).catch(() => null),
+      fetch(`${API_BASE}/api/analytics/demand`).then(r => r.json()).catch(() => null)
+    ]).then(([statsRes, demandRes]) => {
+      setAnalyticsData(statsRes);
+      setDemandData(demandRes);
+      setAnalyticsLoading(false);
+    });
+  };
 
   const handleCategoryClick = (cat: typeof CATEGORIES[0]) => {
     setActiveCategory(cat.label);
@@ -204,6 +230,16 @@ export default function App() {
               <kbd className="pointer-events-none inline-flex h-4 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
                 ⌘K
               </kbd>
+            </Button>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={openAnalytics}
+              className="h-8 text-xs gap-1.5 bg-secondary/80 hover:bg-secondary"
+            >
+              <BarChart3 className="h-3.5 w-3.5 text-primary" />
+              <span>Analytics</span>
             </Button>
 
             <Button
@@ -457,7 +493,10 @@ export default function App() {
                       size="sm" 
                       className="text-xs h-8 px-2.5 text-muted-foreground hover:text-foreground font-mono"
                       title={`Copy CLI command: npx syft add ${cleanCliKey}`}
-                      onClick={() => copyToClipboard(`npx syft add ${cleanCliKey}`, 'CLI command')}
+                      onClick={() => {
+                        track('copy_cli', { server: cleanCliKey });
+                        copyToClipboard(`npx syft add ${cleanCliKey}`, 'CLI command');
+                      }}
                     >
                       <Terminal className="h-3.5 w-3.5" />
                     </Button>
@@ -513,6 +552,7 @@ export default function App() {
                             packageRegistry: selectedServer.package_registry,
                             description: selectedServer.description
                           });
+                          track('copy_config', { client: activeClientTab, server: selectedServer.name });
                           copyToClipboard(snippet.config, `${activeClientTab} configuration`);
                         }}
                         className="h-6 px-2 text-xs gap-1 hover:text-foreground"
@@ -565,7 +605,10 @@ export default function App() {
                     <Button 
                       variant="ghost" 
                       size="sm" 
-                      onClick={() => copyToClipboard(`npx syft add ${getCleanCliName(selectedServer)}`, 'CLI command')}
+                      onClick={() => {
+                        track('copy_cli', { server: getCleanCliName(selectedServer) });
+                        copyToClipboard(`npx syft add ${getCleanCliName(selectedServer)}`, 'CLI command');
+                      }}
                       className="h-6 w-6 p-0"
                     >
                       <Copy className="h-3 w-3" />
@@ -643,6 +686,126 @@ export default function App() {
           </CommandGroup>
         </CommandList>
       </CommandDialog>
+
+      {/* Live Telemetry & Demand Analytics Dialog */}
+      <Dialog open={analyticsModalOpen} onOpenChange={setAnalyticsModalOpen}>
+        <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-lg">
+              <BarChart3 className="h-5 w-5 text-primary" /> Live Edge Telemetry & Demand Intelligence
+            </DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Cookieless, privacy-first analytics running directly on Cloudflare D1. Zero cookies, 100% GDPR compliant, ad-blocker immune.
+            </DialogDescription>
+          </DialogHeader>
+
+          {analyticsLoading ? (
+            <div className="py-12 text-center text-xs text-muted-foreground animate-pulse">
+              Fetching live edge metrics from SQLite D1...
+            </div>
+          ) : (
+            <div className="space-y-4 py-2">
+              {/* KPI Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="p-3 rounded-lg border border-border/50 bg-muted/20">
+                  <div className="text-[10px] text-muted-foreground uppercase font-mono">24h Visitors</div>
+                  <div className="text-xl font-bold text-foreground mt-0.5">
+                    {analyticsData?.summary?.visitors_last_24h ?? 0}
+                  </div>
+                </div>
+                <div className="p-3 rounded-lg border border-border/50 bg-muted/20">
+                  <div className="text-[10px] text-muted-foreground uppercase font-mono">Total Visitors</div>
+                  <div className="text-xl font-bold text-foreground mt-0.5">
+                    {analyticsData?.summary?.total_unique_visitors ?? 0}
+                  </div>
+                </div>
+                <div className="p-3 rounded-lg border border-border/50 bg-muted/20">
+                  <div className="text-[10px] text-muted-foreground uppercase font-mono">Pageviews</div>
+                  <div className="text-xl font-bold text-foreground mt-0.5">
+                    {analyticsData?.summary?.total_pageviews ?? 0}
+                  </div>
+                </div>
+                <div className="p-3 rounded-lg border border-border/50 bg-muted/20">
+                  <div className="text-[10px] text-muted-foreground uppercase font-mono">Total Events</div>
+                  <div className="text-xl font-bold text-foreground mt-0.5">
+                    {analyticsData?.summary?.total_events ?? 0}
+                  </div>
+                </div>
+              </div>
+
+              {/* Unmet Demand Section (Searches with 0 results) */}
+              <div className="rounded-lg border border-border/50 bg-card p-3.5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <TrendingUp className="h-4 w-4 text-emerald-400" />
+                    <span className="font-semibold text-xs">Unmet Search Demand (0 Results)</span>
+                  </div>
+                  <Badge variant="outline" className="text-[10px] text-emerald-400 border-emerald-800/60">
+                    Feeds Auto-Crawler
+                  </Badge>
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  Queries searched by users that returned zero tools. Syft's crawler uses this telemetry to discover and index new servers automatically:
+                </p>
+                {demandData?.unmet_demand && demandData.unmet_demand.length > 0 ? (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {demandData.unmet_demand.map((item: any, i: number) => (
+                      <Badge key={i} variant="secondary" className="text-xs font-mono py-1 px-2">
+                        {item.query} <span className="ml-1 text-[10px] text-muted-foreground">({item.count}x)</span>
+                      </Badge>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-[11px] text-muted-foreground italic py-1">
+                    No unmet search queries logged yet. Try searching for something not in the catalog!
+                  </div>
+                )}
+              </div>
+
+              {/* Top Events Breakdown */}
+              {analyticsData?.top_events && analyticsData.top_events.length > 0 && (
+                <div className="rounded-lg border border-border/50 bg-card p-3.5 space-y-2">
+                  <span className="font-semibold text-xs">Event Distribution</span>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs font-mono">
+                    {analyticsData.top_events.map((ev: any, i: number) => (
+                      <div key={i} className="flex items-center justify-between p-2 rounded bg-muted/30">
+                        <span className="text-muted-foreground truncate">{ev.event_name}</span>
+                        <span className="font-bold text-foreground">{ev.count}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Standalone Universal Embed Code */}
+              <div className="rounded-lg border border-border/50 bg-muted/20 p-3.5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-xs flex items-center gap-1.5">
+                    <Globe className="h-4 w-4 text-primary" /> Embed Standalone Tracker on Any Site
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => copyToClipboard(
+                      `<script src="https://syft.spectrust-mcp.workers.dev/t.js" data-project="my-app" defer></script>`,
+                      'embed snippet'
+                    )}
+                    className="h-6 px-2 text-xs gap-1"
+                  >
+                    <Copy className="h-3 w-3" /> Copy
+                  </Button>
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  Drop this ~600-byte script into any HTML page or app to get instant, ad-blocker-proof, cookieless telemetry:
+                </p>
+                <pre className="p-2 rounded bg-black/50 text-emerald-400 font-mono text-[10px] overflow-x-auto">
+{`<script src="https://syft.spectrust-mcp.workers.dev/t.js" data-project="my-project" defer></script>`}
+                </pre>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Agent Mode Meta-Tool Dialog */}
       <Dialog open={agentModalOpen} onOpenChange={setAgentModalOpen}>

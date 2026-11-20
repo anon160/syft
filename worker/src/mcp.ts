@@ -1,5 +1,6 @@
 import { Env } from './types';
 import { searchServers, getServerWithTools } from './search';
+import { getAnalyticsSummary, getSearchDemandAnalytics } from './analytics';
 
 export async function handleMcpRpc(env: Env, requestBody: any): Promise<any> {
   const { jsonrpc, id, method, params } = requestBody;
@@ -67,6 +68,32 @@ export async function handleMcpRpc(env: Env, requestBody: any): Promise<any> {
               },
               required: ['server_id']
             }
+          },
+          {
+            name: 'get_analytics_summary',
+            description: 'Get real-time website analytics summary (unique visitors, pageviews, top events, referrers, and countries) without cookies.',
+            inputSchema: {
+              type: 'object',
+              properties: {
+                project_id: {
+                  type: 'string',
+                  description: 'Project ID (default: "syft")'
+                }
+              }
+            }
+          },
+          {
+            name: 'get_unmet_search_demand',
+            description: 'Get trending search queries and specifically queries that returned 0 results, indicating high-demand MCP servers that need to be crawled or built.',
+            inputSchema: {
+              type: 'object',
+              properties: {
+                project_id: {
+                  type: 'string',
+                  description: 'Project ID (default: "syft")'
+                }
+              }
+            }
           }
         ]
       }
@@ -131,6 +158,38 @@ export async function handleMcpRpc(env: Env, requestBody: any): Promise<any> {
             {
               type: 'text',
               text: data.server.client_config || `// No config generated. Repo: ${data.server.repo_url}`
+            }
+          ]
+        }
+      };
+    }
+
+    if (name === 'get_analytics_summary') {
+      const summary = await getAnalyticsSummary(env, args?.project_id || 'syft');
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2)
+            }
+          ]
+        }
+      };
+    }
+
+    if (name === 'get_unmet_search_demand') {
+      const demand = await getSearchDemandAnalytics(env, args?.project_id || 'syft');
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(demand, null, 2)
             }
           ]
         }

@@ -91,3 +91,24 @@ CREATE TRIGGER IF NOT EXISTS servers_au AFTER UPDATE ON servers BEGIN
   INSERT INTO servers_fts(rowid, name, description, package_name, repo_url)
   VALUES (new.rowid, new.name, new.description, new.package_name, new.repo_url);
 END;
+
+-- 6. Privacy-First Cookieless Analytics Events
+CREATE TABLE IF NOT EXISTS analytics_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id TEXT DEFAULT 'syft',
+  visitor_id TEXT NOT NULL,                -- Daily rotated SHA-256 hash (0 cookies, 0 PII)
+  event_name TEXT NOT NULL,                -- 'pageview', 'search', 'copy_config', 'copy_cli', etc.
+  path TEXT NOT NULL,                      -- Page path (e.g. '/', '/server/postgres')
+  referrer TEXT,                           -- Referrer domain or URL
+  data TEXT,                               -- JSON string for metadata ({ query, results_count, client, ... })
+  country TEXT,                            -- ISO country code from Cloudflare edge
+  browser TEXT,                            -- Parsed browser family
+  device TEXT,                             -- 'desktop', 'mobile', 'tablet'
+  is_bot BOOLEAN DEFAULT 0,                -- 1 if detected bot/crawler
+  created_at TEXT DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_analytics_project_created ON analytics_events(project_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_analytics_event_name ON analytics_events(project_id, event_name, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_analytics_visitor ON analytics_events(project_id, visitor_id, created_at DESC);
+

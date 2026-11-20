@@ -8,6 +8,7 @@ import { handleMcpRpc } from './mcp';
 import { guardToolCall, StandardContracts } from './guard';
 import { probeRemoteEndpoint, probeWellKnown } from './prober';
 import { scanContentForThreats } from './security';
+import { handleTrackEvent, getAnalyticsSummary, getSearchDemandAnalytics, getUniversalTrackerScript } from './analytics';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -74,6 +75,34 @@ app.get('/api/stats', async (c) => {
   try {
     const stats = await getStats(c.env);
     return c.json(stats);
+  } catch (err: any) {
+    return c.json({ error: err.message }, 500);
+  }
+});
+
+// Privacy-Preserving Analytics Ingestion Beacons
+app.post('/api/t', (c) => handleTrackEvent(c.req.raw, c.env));
+app.get('/api/t', (c) => handleTrackEvent(c.req.raw, c.env));
+
+// Universal Standalone Client Tracker Script (~600 bytes)
+app.get('/t.js', (c) => getUniversalTrackerScript(new URL(c.req.url).origin));
+
+// Analytics Stats & Search Demand Intelligence Endpoints
+app.get('/api/analytics/stats', async (c) => {
+  try {
+    const projectId = c.req.query('project_id') || 'syft';
+    const summary = await getAnalyticsSummary(c.env, projectId);
+    return c.json(summary);
+  } catch (err: any) {
+    return c.json({ error: err.message }, 500);
+  }
+});
+
+app.get('/api/analytics/demand', async (c) => {
+  try {
+    const projectId = c.req.query('project_id') || 'syft';
+    const demand = await getSearchDemandAnalytics(c.env, projectId);
+    return c.json(demand);
   } catch (err: any) {
     return c.json({ error: err.message }, 500);
   }
